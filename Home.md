@@ -1,63 +1,63 @@
-Towny is a plugin for a Bukkit modded Minecraft server. The plugin itself is a manager for a Resident-Town-Nation hierarchy, as well as a block permission manager for a grid-like protection system. Each town has a mayor, while a nation has a king. They both have their own assistants to help run their respective people. Players can also purchase land from the town, as well as an optional daily tax set by the mayor. The player can allow his friends from out of town to build on his land when even his very own town's people can't build if he so wishes.
+Townyは、Bukkit modded Minecraft サーバー用のプラグインです。このプラグイン辞退は居住者-町-国の階層を管理するものであり、グリッド状の保護システムのためのブロック許可マネージャーでもあります。それぞれの町には町長がいて国には国王がいます。両者には、それぞれの地方自治を運営を支援するためのアシスタントがいます。プレイヤー、町から土地を購入することもできますし、町長は任意で一日あたりの税金を設定できる日割り税もあります。プレイヤーは、自分の町の人でさえ建設できない土地に、町の外から来た友人が建築することを許可することができます。
 
-The basis of protection follows under how the world is separated into chunks. For those unaware, minecraft servers are broken up into 16x16x256 sections of blocks. The 256 being the height from the bedrock floor to the clouds in the sky. The protection ignores the height and focuses on the x and z planes. The default size for grid squares is 16x16, similar to the chunk size (configurable when you start using towny). So claiming a townblock (a grid square) allows that section of land to follow your town's or the plot owner's permissions.
+保護の基本は、世界がどのように分割されているかにあります。知らない人もいるかもしれませんが、マインクラフトのサーバーは16×16×256のブロックに分かれています。256というのは、岩盤の床から空の雲までの高さです。プロテクトは高さを無視して、xとzの平面に焦点を当てます。グリッドマスのデフォルトサイズは16x16で、チャンクサイズと同様です（townyの使用開始時に設定可能）。つまり、タウンブロック（グリッドスクエア）を主張することで、その部分の土地は自分のタウンや区画の所有者の許可に従うことができます。
 
-Each town can claim up to a certain amount of townblocks, a set ratio or amount configured in the setting that is relative to the amount of players taking residence in that town. Residents themselves have no limit on how many they claim, however the daily tax (when using alongside an economy plugin) will take a bite out of their resources. The money is tunnelled to the town's bank account that only the mayor can withdraw from, except if the town belongs to a nation. Any town belonging to a nation may be required to pay the nation a daily upkeep as well.
+各町は、その町に居住しているプレイヤーの数に応じて、設定で決められた比率や量のタウンブロックを、一定量まで主張することができます。住民自身は主張する数に制限はありませんが、1日の税金（経済プラグインと一緒に使用する場合）が住民のリソースを消費します。そのお金は町の銀行口座に送られ、町長だけが引き出すことができますが、その町が国家に属している場合は例外です。国家に属している町は、国家に毎日の維持費(NationTax)を支払う必要があるかもしれません。
 
 
 
-The gods of the land (admins) have the ability to start and end wartime mode. During war, most commands are frozen in order to focus on the event. Whilst at war, block permissions are ignored and any town that is in a nation is completely unprotected to the other nations residents. Also, each cell, or townblock, is given a certain amount of health. When a non-allied player enters the townblock, the townblock's health decreases. The town's residents have to force the player's out while still attacking others. When the health reaches zero, the town loses claim over that townblock. The focus is to defeat the each town's home block where the town's people spawn from.
+土地の神様（アドミン）は、戦時モードを開始・終了する権限を持っています。戦争中は、イベントに集中するため、ほとんどのコマンドが凍結されます。戦争中は、ブロックの権限は無視され、国の中にある町は他の国の住人からは完全に無防備になります。また、各セル（タウンブロック）には一定の体力が与えられています。味方ではないプレイヤーが街区に入ると、街区の体力が減っていきます。町の住民は、他のプレイヤーを攻撃しながら、そのプレイヤーを追い出さなければなりません。体力がゼロになると、その街はその街区の権利を失います。焦点は、各町の人々が生まれるホームブロックを倒すことです。
 
 ---
 
 ### Why Towny?
-One of Towny's strongest points is the ability for a server admin to configure Towny to their liking and then let the players make their decisions from there. There's no selection-wands, no players claiming odd-shaped regions to troll other players. Players can go it alone or they can ally into complex groupings. Players can do their own claiming, customize their protections in-game, kill, spawn, teleport, etc. all according to how the server admin has configured Towny. 
+Townyの最大の特徴は、サーバー管理者が自分の好みに合わせてTownyを設定し、そこからプレイヤーに判断を委ねることができる点にあります。選択権もなければ、プレイヤーが他のプレイヤーを荒らすために変な形の地域を主張することもありません。プレイヤーは単独で行動することも、複雑なグループを組んで行動することもできます。プレイヤーは自分の土地の保護を行い、ゲーム内の保護をカスタマイズし、キル、スポーン、テレポートなど、すべてサーバー管理者がTownyをどのように設定したかに応じて行うことができます。
 
 ---
 
-### Features
-Towny includes a wide variety of features to offer instant enhancements to your traditional Minecraft server.
+### 特徴
+Townyには、従来のMinecraftサーバーを即座に強化するための様々な機能が含まれています。
 
--   Allows players to own and manage land based on a pre-set grid layout.
-    -   Players join towns and purchase plots of land.
-    -   Players decide who can build, destroy, use "switchs" and use items on every plot they control.
-    -   Towns can join together into nations, further structuring a server into teams.
-    -   Towns grant protection from monsters, pvp, fire, explosions and griefing.
--   Wilderness Rules (Optional)
-    -   Area between towns is wilderness, with its own build permissions.
-    -   Limit players' interaction with the wild to just harvest-able blocks, keeping the wild pristine.
-    -   Roll-back tnt, creeper, wither explosions, dragon damage and endermen block-moving.
-    -   Block explosions and fire.
--   PVP Enhancements
-    -   Server with a strong PVP aspect will find Towny's grouping of players to be invaluable.
-    -   Prevent friendly-fire. (Optional)
-    -   Nations split players into larger teams.
-    -   Nations can declare other nations to be allies or enemies, further splitting players into even larger teams.
-    -   PVP can be turned on/off in wilderness, towns and worlds. (Optional)
+-   あらかじめ設定されたグリッドレイアウトに基づいて、プレイヤーが土地の所得・管理することができます。
+    -   プレイヤーは町に参加し土地を購入できます。
+    -   プレイヤーは自分が管理するすべての区画で、建築、破壊、「スイッチ」の使用、アイテムの使用ができる人を設定できます。
+    -   町を集めて国を作ることもでき、サーバーをチーム単位で構成することができます。
+    -   町は、モンスター、PvP、火、爆発、荒らしから保護されます。
+-   荒野ルール (オプション)
+    -   町と町の間は荒野となり、独自の建築権限が与えられます。
+    -   プレイヤーと荒野との関わりを収穫可能なブロックのみに制限し荒野を原始的な状態に保ちます。
+    -   ロールバック、TNT、クリーパー、ウィザーの爆発、ドラゴンのダメージ、エンダーマンのブロック移動を無効化できます。
+    -   爆発や炎をブロックします。
+-   PVPの強化
+    -   PvPが盛んなサーバーではTownyのグループ化が非常に有効です。
+    -   フレンドリーファイアを防ぎます。(オプション)
+    -   国家たちはチームプレイヤーをより大きなチームに分けます。
+    -   国家たちは他の国を味方にしたり敵にしたりすることができ、さらに大きなチームに分けることができます。
+    -   荒野、町、ワールドでPvPのOn/Offが可能。(オプション)
 -   Towny War!
-    -   War pits nation against nation.
-    -   Fight for money and optionally land.
-    -   Collect Prisoners of War, break POWs out of Jails.
-    -   Highly-customizable options for what can and cannot be destroyed and built during war.
-    -   Explosions can be safely used in towns and revert automatically.
--   Teleporting/Warping and Spawning (Optional)
-    -   Players can spawn to their town upon death.
-    -   Players can spawn to their town or a town that is within their nation/allied with their nation.
-    -   Use of beds can be limited to personally-owned land and players can spawn there.
--   Customized modified chat. (Optional)
-    -   Colours, group prefixes and suffixes, nation, town, towny titles.
-    -   Channels for general, local, town, nation, moderator, admin and custom channels.
-    -   Anti-spam feature.
--   Shop plugin support. (Optional)
-    -   Limit shops to special Shop Plots, enhancing realism.
--   Economy plugin interaction. (Optional)
-    -   Supports all economy plugins.
-    -   Charge money for plots, towns, nations.
-    -   Flexible tax system.
-    -   Upkeep to remove money from the economy, stopping rampant inflation.
--   All Permissions Plugins supported. (Optional)
+    -   国と国で戦争ができます。
+    -   お金や土地を奪い合うことができます。
+    -   捕虜を集めたり捕虜を牢屋から出したりできます。
+    -   戦争中に破壊・建築できるもの、できない物を高度にカスタマイズできます。
+    -   爆発物は町で安全に使用でき、自動的に元に戻ります。
+-   テレポート/ワープとスポーン (オプション)
+    -   プレイヤーは死亡時に自分の町にスポーンすることができます。
+    -   プレイヤーは自分の町、または自分の国の中にある町、または自分の国と同盟関係にある町にスポーンすることができます。
+    -   ベッドの使用を個人所有の土地に限定し、そこにプレイヤーをスポーンさせることができます。
+-   カスタマイズされたチャット (オプション)
+    -   色、グループのPrefixとSuffix、国、町、Townyのタイトル
+    -   一般チャンネル、ローカルチャンネル、町チャンネル、国家チャンネル、モデレーターチャンネル、管理者チャンネル、カスタムチャンネル
+    -   スパム対策機能
+-   ショッププラグイン対応(オプション)
+    -   ショップを特別なショップ区画に限定することでリアリティを高めることができます。
+-   経済プラグイン対応 (オプション)
+    -   すべての経済プラグインをサポートします。
+    -   区画、町、国にお金を請求できます。
+    -   柔軟な税システム
+    -   維持費で経済からお金を取り除くことで暴走するインフレを止めることができます。
+-   すべての権限プラグインに対応しています。 (オプション)
     -   Perms 2/3, GroupManager, BukkitPermissions, bPermissions, PermissionsEx, etc.
--   Multiworld Support
-    -   Flexible settings for every world.
-    -   Enable/disable Towny in as many worlds as you like.
+-   マルチワールド対応
+    -   すべてのワールドに柔軟な設定が可能です。
+    -   いくつものワールドでTownyを有効にしたり無効にしたりできます
 
