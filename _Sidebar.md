@@ -1,7 +1,7 @@
 ## Towny Advanced
-- [**Home**](https://github.com/TownyAdvanced/Towny/wiki)
-- [**FAQ**](https://github.com/TownyAdvanced/Towny/wiki/Frequently-Asked-Questions)
-- [**How Towny Works**](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works) - Comprehensive guide for admins & players.
+- [**ホーム**](https://github.com/MuscariServer/Towny/wiki)
+- [**FAQ**](https://github.com/MuscariServer/Towny/wiki/Frequently-Asked-Questions)
+- [**Townyの仕組み**](https://github.com/MuscariServer/Towny/wiki/How-Towny-Works) - Comprehensive guide for admins & players.
 - [**Video Tutorials**](https://townyadvanced.github.io/tutorials.html) - Watch and learn with Major Graft.
 - [**TownyAPI**](https://github.com/TownyAdvanced/Towny/wiki/TownyAPI) - Guide for plugin developers.
 - [**Discord**](https://discord.gg/gnpVs5m) - Get involved with other Towny Admins, Plugin Developers, Testers. Support, General Discussion welcome.

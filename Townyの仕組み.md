@@ -1,58 +1,58 @@
 このページでは、Townyがどのように機能するのか、様々な設定がゲームプレイにどのような影響を与えるのか、Townyを自分好みにカスタマイズするために何ができるのかを学びます。
 
 -   [目次](#the-hierarchy)
-    -   [遊牧民](#nomads)
-    -   [住民](#residents)
-    -   [町](#towns)
-    -   [町長](#mayors)
-    -   [無法者](#outlaws)
-    -   [国家](#nations)
-    -   [国王](#kings)
-    -   [Townyperms.ymlの設定とその中のランクの役割](#configuring-townypermsyml-and-the-roles-of-the-ranks-within)
-    -   [町長と国王の肩書き、町と国の名前の設定](#configuring-mayor-and-king-titles-town-and-nation-names)
-    -   [town_levelとnation_levelの設定](#configuring-town_level-and-nation_level)
--   [町の成長方法](#how-towns-grow)
-    -   [町を始める](#starting-a-town)
-    -   [町に参加する](#joining-yowns)
--   [土地所有権の区画システム](#plot-system-of-land-ownership)
-    -   [タウンブロック](#town-blocks)
-    -   [区画 グループ](#plot-groups)
-    -   [区画のタイプ](#plot-types)
-    -   [前哨地](#outposts)
-    -   [土地の購入と売却](#buying-and-selling-land)
-    -   [地図を使う](#using-the-maps)
-    -   [区画の再生と未保護の区画](#plot-regeneration--unclaimed-plots)
--   [プレイヤーからブロックを守るTownyの仕組み](#how-towny-lets-players-protect-their-blocks)
-    -   [Townyの区画の権限](#towny-plot-perms)
-    -   [Towny Advancedで発見された保護の追加](#protection-additions-found-in-towny-advanced)
--   [TownyがPVP戦闘を制御する方法](#how-towny-controls-pvp-combat)
--   [お金](#money)
-    -   [税金と維持費](#taxes-and-upkeep)
-    -   [町と国の銀行](#town-and-nation-banks)
-    -   [町の破産](#town-bankruptcy)
--   [町の廃墟](#town-ruins)
--   [Chat](#chat)
-    -   [PlaceholderAPIのサポート](#placeholderapi-support)
+    -   [遊牧民](#遊牧民)
+    -   [住民](#住民)
+    -   [町](#町)
+    -   [町長](#町長)
+    -   [無法者](#無法者)
+    -   [国](#国)
+    -   [国王](#国王)
+    -   [Townyperms.ymlの設定とその中のランクの役割](#Townyperms.ymlの設定とその中のランクの役割)
+    -   [町長と国王の肩書きと町と国の名前の設定](#町長と国王の肩書きと町と国の名前の設定)
+    -   [town_levelとnation_levelの設定](#town_levelとnation_levelの設定)
+-   [町の成長](#町の成長)
+    -   [町を始める](#町を始める)
+    -   [町に参加する](#町に参加する)
+-   [土地所有権の区画システム](#土地所有権の区画システム)
+    -   [タウンブロック](#タウンブロック)
+    -   [区画のグループ](#区画のグループ)
+    -   [区画の種類](#区画の種類)
+    -   [前哨地](#前哨地)
+    -   [土地の購入と売却](#土地の購入と売却)
+    -   [地図を使う](#地図を使う)
+    -   [区画の再生と未保護の区画](#区画の再生と未保護の区画)
+-   [プレイヤーからブロックを守るTownyの仕組み](#プレイヤーからブロックを守るTownyの仕組み)
+    -   [Townyの区画の権限](#Townyの区画の権限)
+    -   [Towny Advancedで発見された保護の追加](#Towny-Advancedで発見された保護の追加)
+-   [TownyのPvP戦闘のコントロール方法](#TownyのPvP戦闘のコントロール方法)
+-   [お金](#お金)
+    -   [税金と維持費](#税金と維持費)
+    -   [町と国の銀行](#町と国の銀行)
+    -   [町の破産](#町の破産)
+-   [町の廃墟](#町の廃墟)
+-   [チャット](#チャット)
+    -   [PlaceholderAPIのサポート](#PlaceholderAPIのサポート)
     -   [Townychat.jar](#townychatjar)
     -   [Chatconfig.yml](#chatconfigyml)
-    -   [チャットチャンネル](#chat_channels)
-    -   [王様のミニオンのPrefixとSuffix](##kings-minions-prefixes-and-suffixes)
-    -   [チャットチャンネルを傍受する方法](#spying-on-chat-channels)
--   [マルチワールド](#multiworld)
+    -   [チャットチャンネル](#チャットチャンネル)
+    -   [王様のミニオンのPrefixとSuffix](##王様のミニオンのPrefixとSuffix)
+    -   [チャットチャンネルを傍受する方法](#チャットチャンネルを傍受する方法)
+-   [マルチワールド](#マルチワールド)
     -   [World Toggles](#world-toggles)
 -   [Towny War](#towny-war)
--   [Towny 正規表現設定](#towny-regex-settings)
--   [フラットファイルの代わりにSQLを使う](#using-sql-instead-of-flatfile)
+-   [Towny 正規表現設定](#Towny-正規表現設定)
+-   [フラットファイルの代わりにSQLを使う](#フラットファイルの代わりにSQLを使う)
     -   [SQLを設定する](#configuring-sql)
-    -   [フラットファイルをSQLに変換](#converting-flatfile-to-sql)
-    -   [SQLをフラットファイルに変換](#converting-sql-to-flatfile)
+    -   [フラットファイルをSQLに変換](#フラットファイルをSQLに変換)
+    -   [SQLをフラットファイルに変換](#SQLをフラットファイルに変換)
 
 ------------------------------------------------------------------------
 
 []()The Hierarchy
 =================
 
-[]()Nomads
+[]()遊牧民
 ----------
 
 遊牧民とは、どの町にも属さないプレイヤーのことです。彼らは土地を待たず、許可ノードは[TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).ymlで設定できます。遊牧民はTownperms.ymlで`towny.command.plot.claim`が指定されていれば、 [大使館区画](#embassy-plots) を購入することができます。
@@ -68,7 +68,7 @@
 
 住民は、[Towny権限](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml で権限ノードを設定できます。
 
-[]()Towns
+[]()町
 ---------
 <p><a href="https://www.youtube.com/watch?v=A8DD8050SUI"><img alt="Click here for Major Graft's Towns & Nations Video" src="https://img.youtube.com/vi/A8DD8050SUI/0.jpg" align=right height="200"></a>
 町とは、1人の住民を町長とする住民の集まりのこと(または1人の住民だけ)です。また、町には銀行があり、町長はそこからお金を引き出すことができます。町長は、自分と同じ権限を持つアシスタントを持つことができます。町には、1日の終わりに徴収される税金があります。
@@ -161,7 +161,7 @@ Towny 0.96.4.0ではオプションで無法者が入ってはいけない町か
 
 プレイヤーの名前の後ろに何もつけずにコマンドを入力するとタイトルや苗字が空白になります
 
-[]()Townyperms.ymlの設定とその中のランクの役割について
+[]()Townyperms.ymlの設定とその中のランクの役割
 ----------------------------------------------------------------
 
 Towny 0.82.0.0移行、Townyは権限設定ファイル[Townyの設定](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).ymlをtowny\settings\ フォルダー内に配置しています。このシステムは権限を直接Bukkitにプッシュし、他のすべての権限プラグインと一緒に動作します。これによりプレイヤーステータス(遊牧民/住民/町長/国王)に応じた権限のセットを定義することができます。また、町や国のランク(アシスタントやVIPなど)に応じて、追加の権限を割り当てることもできます。このシステムはTownyの権限ノードに限定されるものではありません。グループ内のプラグインにも権限を割り当てることができます。このファイルでは、管理者が各プレイヤーランクのできることを決めることができます。いくつかのランクは自動的に割り当てられます:
@@ -181,7 +181,7 @@ Towny 0.82.0.0移行、Townyは権限設定ファイル[Townyの設定](https://
 
 ある町の住民は、 `/town ranklist`で自分の町内のランクを見ることができます。町長は`/town rank {add|remove} {playername} {rankname}` を使って、プレイヤーに自分の町内での新しいランクを与えることができます。国王は`/nation rank {add|remove} {playername} {rankname}` を使って、自分の区の野中でプレイヤーに新しいランクを与えることができます。
 
-[]()Configuring Mayor and King Titles, Town and Nation Names
+[]()町長と国王の肩書きと町と国の名前の設定
 ------------------------------------------------------------
 
 Townyでは、町長、国王、町、首都、国に適用される名前の付け方をカスタマイズすることができます。これは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の2つのセクションで行われます。
@@ -286,7 +286,7 @@ Townyでは、町長、国王、町、首都、国に適用される名前の付
 []()町の成長
 ==================
 
-[]()町の始める
+[]()町を始める
 -------------------
 
 町長は`/town new {townname}` というコマンドで町を作ります。これには多くの場合、コンフィグの`price_new_town`で設定された金額が必要となります。
@@ -295,7 +295,7 @@ Townyでは、町長、国王、町、首都、国に適用される名前の付
 
 より多くのタウンブロックは`/town claim` を使って保護することができます。これらのタウンブロックは[前哨地](#outposts) 出ない限り既に保護されているタウンブロックに直接隣接している必要があります。
 
-[]()町への参加
+[]()町に参加する
 -----------------
 
 町に参加するには2つの参加方法があります。1つ目は町長や町のアシスタントから招待されること、2つ目は開いている町から参加する方法です。
@@ -359,7 +359,7 @@ Towny 0.96.3.0以降では`economy.new_expand.price_claim_townblock_increase` �
 
 Towny 0.96.3.0では、`price_purchased_bonus_townblock_increase` に上限を設定することができるようになりました。これは、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の中の`economy.new_expand.price_purchased_bonus_townblock_max_price` で設定します。
 
-[]()区画グループ
+[]()区画のグループ
 ---------------
 区画をまとめて「区画グループ」を作ることができます。これにより、あたかも1つの区画であるかのように、区画の売買や操作を行うことができます。グループを作るためには、プレイヤーはそのグループを操作するための適切な権限を持っていなければなりません。プレイヤーはその区画に立って次のように実行中します。`/plot group add {group_name}` を実行するとTownyはあなたが立っている区画を、グループが存在する場合はグループに追加しその名前のグループが存在しない場合は新しいグループを作成します。他の区画に立っているときに`/plot group add {same_group_as_above}` というコマンドを繰り返せば、それらの区画がグループに追加されます。
 
@@ -496,7 +496,7 @@ Towny 0.95.1.0以降では、[config.yml](https://github.com/TownyAdvanced/Towny
 </blockquote>
 区画を売りに出すには、町長がその区画に立った状態で、`/plot forsale {optional cost}` と入力します。住民はそれを買うために、(その区画に立ったまま)`/plot claim` と入力します。
 
-[]()地図の使い方
+[]()地図を使う
 ------------------
 
 Townyのマップは、区画のグリッドシステムを表示します。土地は、`/towny map` を使って一度だけ見ることもできますし、ブロックを移動するたびに地図を表示するように表示するように設定することもできます:
@@ -505,7 +505,7 @@ Townyのマップは、区画のグリッドシステムを表示します。土
 
 地図の拡大版は、`/towny map big` で見ることができます。
 
-[]()区画の再生と保護の区画
+[]()区画の再生と未保護の区画
 ---------------------------------------
 
 タウンブロックや区画に影響を与える方法は4つあります。
@@ -582,7 +582,7 @@ Towny 0.96.3.0では、Configで設定された新しいワールドのデフォ
 
 ------------------------------------------------------------------------
 
-[]()プレイヤーがブロックを守るためのTownyの仕組み
+[]()プレイヤーからブロックを守るTownyの仕組み
 ===============================================
 
 Townyの天才的なところは、プレイヤーが自分で自分を守ることができるところです。管理者はプレイヤーのために土地を守る必要はありません。またプレイヤーは働いて町を作ることなしに大量の土地を保護して暴走することはできません。
@@ -1018,7 +1018,7 @@ These are the pieces which can be used to make the Channel_format lines.
 
 Message spam control is set at spam_time: 0.5 The channel_formats section determines what each chat channel will look like. The tag_formats section determines what the tags will appear as. The colour section determines colours applied with {townycolor} for mayors, kings and residents. The modify_chat section is where you can disable all chat additions from Towny. You can also set per_world to true if you'd like to use the worlds: section to change chat lines' channels on a per-world basis.
 
-[]()Chat Channels
+[]()チャットチャンネル
 -----------------
 
 Chat Channels are set in Channels.yml found at \plugins\towny\settings\Channels.yml There are six chat channels by default in Towny, although an admin can create as many chat channels as they'd like in Channels.yml. Channels.yml allows you to set commands for joining and using each channel:
@@ -1076,7 +1076,7 @@ Using the info|option|meta nodes provided by GroupManger, PEX and bPermissions i
                       towny_default_modes: 'admin'
 ```
 
-[]()Kings' minions' prefixes and suffixes
+[]()王様のミニオンのPrefixとSuffix
 -----------------------------------------
 
 Kings of nations can use two commands to change the displayed chat names of their minions:
@@ -1087,14 +1087,14 @@ Kings of nations can use two commands to change the displayed chat names of thei
     -   Adds a suffix to the player.
 -   A title/surname given to a mayor will override the MayorPrefix/MayorPostfix set in the townLevels of the config. He will still retain the colouring set on mayor names (default is light blue.)
 
-[]()Spying on chat channels
+[]()チャットチャンネルを傍受する方法
 ---------------------------
 
 Admins can spy on all chat channels by using the command `/towny spy` or `/res set mode spy`. Any player can be given the ability to spy by being given the permission node towny.chat.spy
 
 ------------------------------------------------------------------------
 
-[]()Multiworld
+[]()マルチワールド
 ==============
 
 Towny has mutliworld support. Each world has a datafile located at \plugins\towny\data\worlds\worldname.txt and each world is listed in \towny\data\worlds.txt.
@@ -1132,7 +1132,7 @@ There are a number of war systems which are both built-in and available as add-o
 
 ------------------------------------------------------------------------
 
-[]()Towny Regex Settings
+[]()Towny 正規表現設定
 =============
 
 Towny controls which characters are allowed to be used in town and nation names via the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) regex_settings.
@@ -1158,12 +1158,12 @@ There are some servers whose economy plugins cannot use unicode characters, or s
 
 ------------------------------------------------------------------------
 
-[]()Using SQL instead of Flatfile
+[]()フラットファイルの代わりにSQLを使う
 =================================
 
 As of Towny 0.80.0.0 admins can choose to use an SQL database instead of flatfile.
 
-[]()Configuring MySQL
+[]()SQLを設定する
 -------------------
 
 -   Open the \towny\settings\[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) and find the Plugin Interfacing section.
@@ -1174,7 +1174,7 @@ As of Towny 0.80.0.0 admins can choose to use an SQL database instead of flatfil
 
 
 
-[]()Converting Flatfile to SQL
+[]()フラットファイルをSQLに変換
 ------------------------------
 
 1.  Stop your server
@@ -1189,7 +1189,7 @@ As of Towny 0.80.0.0 admins can choose to use an SQL database instead of flatfil
 7.  Open the Towny\Data\ folder and remove all but the plot-block-data folder. This folder contains the plot-snapshots used in the revert-on-unclaim feature. If you do not use that feature you may delete the entire Towny\data\ folder.
 8.  It is important to note that Towny does not back up the sql database. It is up to you to do this.
 
-[]()Converting SQL to Flatfile
+[]()SQLをフラットファイルに変換
 ------------------------------
 
 1.  Stop your server
