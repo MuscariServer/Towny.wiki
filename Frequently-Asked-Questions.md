@@ -1,39 +1,39 @@
-Q: Why can users not break or build in the wilderness outside of their towns?
+Q: なぜユーザーは自分の町の外の荒野で破壊したり設置したりできないんですか？
 
-A: Read the [opening paragraphs of the nodes page.](https://github.com/TownyAdvanced/Towny/wiki/Towny-Permission-Nodes)
-
-----
-
-Q: When towns fall or unclaim land all the blocks start to disappear back into wilderness. How do I stop this?
-
-A: Using `/tw toggle revertunclaim` in each world. 
-
-> - The New World Settings section of the [config](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) is only default settings for new worlds, it's explained in the config section comments, the [install guide](https://github.com/TownyAdvanced/Towny/wiki/Installation#configuring-existing-worlds) and the [how towny works](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#reverting-unclaimed-townblocks-to-their-original-state-on-unclaim) page. You need to be using the /tw toggle commands or manually setting the worldname.txt file.
+A: こちらをお読みください [ノードページの冒頭の段落](https://github.com/TownyAdvanced/Towny/wiki/Towny-Permission-Nodes)
 
 ----
 
-Q: Why cant people see each other's chat since updating to Towny 0.96.6.0 and TownyChat 0.85?
+Q: 町が陥落したり、土地を放棄したりすると、すべてのブロックが荒野に戻って消えてしまいます。これを止めるにはどうすればいいですか？
 
-A: TownyChat 0.86 fixes this. [Get it here.](https://github.com/TownyAdvanced/TownyChat/releases/tag/0.86)
+A: 各ワールドで `/tw toggle revertunclaim` を使います。 
+
+> - [config](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) のNew World Settings セクションは新しい世界のデフォルト設定のみです。コンフィグセクションのコメント、[インストールガイド](https://github.com/TownyAdvanced/Towny/wiki/Installation#configuring-existing-worlds)、[Townyの仕組み](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#reverting-unclaimed-townblocks-to-their-original-state-on-unclaim)のページで説明されています。そのため、/tw toggle コマンドを使うか、worldname.txtファイルを手動で設定する必要があります。
 
 ----
 
-Q: Which economy plugins do you recommend using with Towny?
+Q: Towny 0.96.6.0とTownyChat 0.85にアップデートしたら、お互いのチャットが見えなくなったのはなぜですか？
 
-A: You have lots of options
+A: TownyChat 0.86 で修正されています。 [ここから入手](https://github.com/TownyAdvanced/TownyChat/releases/tag/0.86)
 
->  - Complex:
+----
+
+Q: Townyで使用するのにおすすめの経済プラグインはありますか？
+
+A: たくさんの選択肢があります。
+
+>  - 複雑:
 >    - **[TheNewEconomy](https://www.spigotmc.org/resources/the-new-economy.7805/)**  
 >    - **[HyperConomy](https://www.spigotmc.org/resources/hyperconomy-1-13-2.65028/)**
->  - Simple:
+>  - シンプル:
 >    - **[HellConomy](https://www.spigotmc.org/resources/hellconomy.67355/)**
 >    - **[iConomy5](https://github.com/iconomy5legacy/iConomy "May not receive future updates")**
->  - Just about every economy plugin will work. You will still need either Vault or Reserve for Towny to be able to communicate with your economy plugin of choice.
->  - Plugins known to not work: aConomy, EssentialsEconomy, Gringotts.
->  - Plugins which may not work: UltimateEconomy, Economy.
+>  - ほとんどの経済プラグインが動作します。ただしお好みの経済プラグインと通信できるようにするにはVaultまたはReserve for Townyのいずれかが必要となります。
+>  - 動作しないことがわかっているプラグイン: aConomy, EssentialsEconomy, Gringotts
+>  - 動作しない可能性のあるプラグイン: UltimateEconomy, Economy
 
 ----
 
-Q: How can I protect my WorldGuard spawn point from being claimed?
+Q: WorldGuardのスポーンポイントを主張されないようにするにはどうしたらいいですか
 
-A: Get [WorldGuard-Towny from the website](https://townyadvanced.github.io) and follow the readme.
+A: [ウェブサイトからWorldGuard-Townyを入手](https://townyadvanced.github.io)してreadmeに従ってください。 

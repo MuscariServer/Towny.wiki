@@ -1,51 +1,51 @@
-Use this page to learn how Towny works, how various settings affect the gameplay, what you can do to customize Towny to your liking.
+このページでは、Townyがどのように機能するのか、様々な設定がゲームプレイにどのような影響を与えるのか、Townyを自分好みにカスタマイズするために何ができるのかを学びます。
 
--   [The Hierarchy](#the-hierarchy)
-    -   [Nomads](#nomads)
-    -   [Residents](#residents)
-    -   [Towns](#towns)
-    -   [Mayors](#mayors)
-    -   [Outlaws](#outlaws)
-    -   [Nations](#nations)
-    -   [Kings](#kings)
-    -   [Configuring Townyperms.yml and the Roles of the Ranks Within](#configuring-townypermsyml-and-the-roles-of-the-ranks-within)
-    -   [Configuring Mayor and King Titles, Town and Nation Names](#configuring-mayor-and-king-titles-town-and-nation-names)
-    -   [Configuring town_level and nation_level](#configuring-town_level-and-nation_level)
--   [How Towns Grow](#how-towns-grow)
-    -   [Starting a Town](#starting-a-town)
-    -   [Joining Towns](#joining-yowns)
--   [Plot System of Land Ownership](#plot-system-of-land-ownership)
-    -   [Town Blocks](#town-blocks)
-    -   [Plot Groups](#plot-groups)
-    -   [Plot Types](#plot-types)
-    -   [Outposts](#outposts)
-    -   [Buying and Selling Land](#buying-and-selling-land)
-    -   [Using the Maps](#using-the-maps)
-    -   [Plot Regeneration & Unclaimed Plots](#plot-regeneration--unclaimed-plots)
--   [How Towny Lets Players Protect Their Blocks](#how-towny-lets-players-protect-their-blocks)
-    -   [Towny Plot Perms](#towny-plot-perms)
-    -   [Protection Additions Found in Towny Advanced](#protection-additions-found-in-towny-advanced)
--   [How Towny Controls PVP Combat](#how-towny-controls-pvp-combat)
--   [Money](#money)
-    -   [Taxes and Upkeep](#taxes-and-upkeep)
-    -   [Town and Nation Banks](#town-and-nation-banks)
-    -   [Town Bankruptcy](#town-bankruptcy)
--   [Town Ruins](#town-ruins)
+-   [目次](#the-hierarchy)
+    -   [遊牧民](#nomads)
+    -   [住民](#residents)
+    -   [町](#towns)
+    -   [町長](#mayors)
+    -   [無法者](#outlaws)
+    -   [国家](#nations)
+    -   [国王](#kings)
+    -   [Townyperms.ymlの設定とその中のランクの役割](#configuring-townypermsyml-and-the-roles-of-the-ranks-within)
+    -   [町長と国王の肩書き、町と国の名前の設定](#configuring-mayor-and-king-titles-town-and-nation-names)
+    -   [town_levelとnation_levelの設定](#configuring-town_level-and-nation_level)
+-   [町の成長方法](#how-towns-grow)
+    -   [町を始める](#starting-a-town)
+    -   [町に参加する](#joining-yowns)
+-   [土地所有権の区画システム](#plot-system-of-land-ownership)
+    -   [タウンブロック](#town-blocks)
+    -   [区画 グループ](#plot-groups)
+    -   [区画のタイプ](#plot-types)
+    -   [前哨地](#outposts)
+    -   [土地の購入と売却](#buying-and-selling-land)
+    -   [地図を使う](#using-the-maps)
+    -   [区画の再生と未保護の区画](#plot-regeneration--unclaimed-plots)
+-   [プレイヤーからブロックを守るTownyの仕組み](#how-towny-lets-players-protect-their-blocks)
+    -   [Townyの区画の権限](#towny-plot-perms)
+    -   [Towny Advancedで発見された保護の追加](#protection-additions-found-in-towny-advanced)
+-   [TownyがPVP戦闘を制御する方法](#how-towny-controls-pvp-combat)
+-   [お金](#money)
+    -   [税金と維持費](#taxes-and-upkeep)
+    -   [町と国の銀行](#town-and-nation-banks)
+    -   [町の破産](#town-bankruptcy)
+-   [町の廃墟](#town-ruins)
 -   [Chat](#chat)
-    -   [PlaceholderAPI Support](#placeholderapi-support)
+    -   [PlaceholderAPIのサポート](#placeholderapi-support)
     -   [Townychat.jar](#townychatjar)
     -   [Chatconfig.yml](#chatconfigyml)
-    -   [Chat Channels](#chat_channels)
-    -   [Kings' minions' prefixes and suffixes](##kings-minions-prefixes-and-suffixes)
-    -   [Spying on chat channels](#spying-on-chat-channels)
--   [Multiworld](#multiworld)
+    -   [チャットチャンネル](#chat_channels)
+    -   [王様のミニオンのPrefixとSuffix](##kings-minions-prefixes-and-suffixes)
+    -   [チャットチャンネルを傍受する方法](#spying-on-chat-channels)
+-   [マルチワールド](#multiworld)
     -   [World Toggles](#world-toggles)
 -   [Towny War](#towny-war)
--   [Towny Regex Settings](#towny-regex-settings)
--   [Using SQL instead of Flatfile](#using-sql-instead-of-flatfile)
-    -   [Configuring SQL](#configuring-sql)
-    -   [Converting Flatfile to SQL](#converting-flatfile-to-sql)
-    -   [Converting SQL to Flatfile](#converting-sql-to-flatfile)
+-   [Towny 正規表現設定](#towny-regex-settings)
+-   [フラットファイルの代わりにSQLを使う](#using-sql-instead-of-flatfile)
+    -   [SQLを設定する](#configuring-sql)
+    -   [フラットファイルをSQLに変換](#converting-flatfile-to-sql)
+    -   [SQLをフラットファイルに変換](#converting-sql-to-flatfile)
 
 ------------------------------------------------------------------------
 
@@ -55,142 +55,143 @@ Use this page to learn how Towny works, how various settings affect the gameplay
 []()Nomads
 ----------
 
-Nomads are simply players who are not part of any town. They are landless and their permission nodes are configurable via [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml. Nomads can purchase [Embassy plots](#embassy-plots) if they have been given `towny.command.plot.claim` in the Townyperms.yml
+遊牧民とは、どの町にも属さないプレイヤーのことです。彼らは土地を待たず、許可ノードは[TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).ymlで設定できます。遊牧民はTownperms.ymlで`towny.command.plot.claim`が指定されていれば、 [大使館区画](#embassy-plots) を購入することができます。
 
-[]()Residents
+[]()住民
 -------------
 
-Every person who joins your server can become a resident of a town, (by default they are given the towny.town.resident permission node in townyperms.yml's nomad section.) Residents have their own [command](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands) `/resident` which used by itself outputs a Resident Status Screen, displaying Money, Town, Plots owned and Friends. Residents can join towns or choose to start a town of their own. 
+サーバーに参加したすべての人は町の住民になることができます(デフォルトではtownyperms.ymlのnomadセクションにあるtowny.town.resident パーミッションノードが与えられています)。住民には独自の[コマンド](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands) `/resident`があり、これを使うと住民のステータス画面が出力されお金、町、所有している区画、友達が表示されます。住民は町に参加することも自分で町を作ることもできます。 
 
-Residents can also be put into one town automatically when they join the server for the first time by setting `default_town_name: ''` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). 
+また、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`default_town_name: ''`を指定すると住民は始めてサーバーに参加したときに、自動的に1つの町に入ることができます。 
 
-Residents who join towns can claim plots that the Mayor of the town has set for sale. When a resident owns 1 or more plots, they will see a new line on their Resident Screen, showing plots owned and a default perm line showing the [plot perms](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#towny-plot-perms) given on all plots that resident owns, (which haven't had a custom plot line set.)
+町に参加した住民は、その町の町長が売りに出した区画を購入することができます。住民が1つ以上の区画を所有すると、住民情報に所有している区画の情報が表示され、その住民が所有しているすべての区画に与えられている[区画の権限](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#towny-plot-perms) がデフォルトの権限の行として表示されます(カスタム区画の行が設定されていない区画)
 
-Residents have their permission nodes configurable via [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml.
+住民は、[Towny権限](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml で権限ノードを設定できます。
 
 []()Towns
 ---------
 <p><a href="https://www.youtube.com/watch?v=A8DD8050SUI"><img alt="Click here for Major Graft's Towns & Nations Video" src="https://img.youtube.com/vi/A8DD8050SUI/0.jpg" align=right height="200"></a>
-A town is a collection of residents (or just one resident) with one resident as the mayor. A town also has a bank which the mayor can withdraw from. A mayor can also have assistants who have the same powers as him/herself. Towns can have taxes that will be taken at the end of each day interval. 
+町とは、1人の住民を町長とする住民の集まりのこと(または1人の住民だけ)です。また、町には銀行があり、町長はそこからお金を引き出すことができます。町長は、自分と同じ権限を持つアシスタントを持つことができます。町には、1日の終わりに徴収される税金があります。
 
-Towns usually grow outwards from their home block, the townblock the mayor stood in during town creation. Townblocks need to be claimed beside other townblocks, unless the mayor claims an outpost in the wilderness using `/t claim outpost`. Towns can be limited to a number of residents using the config option `global_town_settings.max_residents_per_town`, by default this is not limited. All of the towns on a server can be seen in a list using `/town list`.
 
-As of Towny 0.95.1.0 it is possible to store MetaData on a town, see [here](https://github.com/TownyAdvanced/Towny/wiki/Configuring-Metadata-in-Towns-and-Townblocks) for details.
+町は通常、そのホームブロック(町作成時に町長が立っていたタウンブロック)から外に向かって成長します。町長が`/t claim outpost`で荒野の前哨地を保護しない限り、タウンブロックは他のタウンブロックの横に隣接する形で保護する必要があります。町は設定オプション`global_town_settings.max_residents_per_town`で住民の数を制限することができますが、デフォルトでは制限されていません。サーバー状のすべての`/town list`を使ってリストを見ることができます。
 
-[]()Mayors
+Towny 0.95.1.0では町に関するメタデータを保存する子tふぁできます[ここ](https://github.com/TownyAdvanced/Towny/wiki/Configuring-Metadata-in-Towns-and-Townblocks) を参照してください。
+
+[]()町長
 ----------
 
-Mayors run towns and with the help of their assistants, manage a town and its residents. Mayors have their permission nodes configurable via [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml. 
+町長は町を運営しアシスタントの助けを仮て町と住民の管理をします。町長は[Townyの権限](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml で権限ノードを設定できます。
 
-Mayors can decide which ranks their residents fall into, in their town. This can be a Town Assistant or any other custom ranks created by the server admin in the townyperms.yml file. Mayors can see the available ranks using `/town ranklist` command. Players are ranked using `/town rank {add|remove} {playername} {rankname}`. A player can have more than one rank assigned, allowing admins to create diverse town-roles such as bankers, builders, inviters for the mayor to choose for their trusted residents. 
+町長は自分の町で住民がどのランクに入るかを決めることができます。これには町のアシスタントやサーバー管理者がtownyperms.ymlファイルで作成したその他のカスタムランクを使う事ができます。町長は`/town ranklist`コマンドで利用可能なランクを確認できます。プレイヤーのランク付けは`/town rank {add|remove} {playername} {rankname}`で行います。プレイヤーには複数のランクを割り当てることができるので、管理者は銀行家、建築家、招待者などの太陽なタウンロールを作成し町長の信頼する住民に選ぶことができます。
 
-Mayors also determine what sort of [tax](#taxes) and tax rates the town will charge the residents.
+また、町が住民にどのような[税金](#taxes)や税率を課すかは町長が決めます。 
 
-It is not possible to run two towns unless you are also an admin. An admin can do the following to manage two or more towns:
+管理者でなければ二つ以上の町を運営することはできません。管理者は二つ以上の町を管理するために以下のようなことができます。
 
 
->Example: Admin Bob / How to create NPC Towns.
+>例:管理者ボブ/NPCタウンの作成方法
 
->Admin Bob wants to have a server-town, and his own town. Bob would start by creating his Server Town and setting up taxes, plotprices, permissions. This sort of town should not give residents, allies or outsiders permissions in the Server Town.
+>管理者ボブはサーバータウンと自分の町を持ちたいと考えています。ボブはまず自分のサーバータウンを作り、税金、区画の価格、権限を設定します。この種の町は住民や味方、部外者にサーバータウンでの権限を与えてはいけません。
 >
->Bob can give himself more townblocks using the `/ta givebonus {townname} {#}` command.
+>ボブは、`/ta givebonus {townname} {#}` コマンドを使って自分にもっとタウンブロックを与えることができます。
 >
->When Bob is finished making his town the way he wants he uses `/townyadmin set mayor {townname} npc` to place a fake 'npc' resident as mayor of the Server Town. This is usually enough to protect the Spawn areas of most servers.
+>ボブが自分の好きなように町を作り終えたら`/townyadmin set mayor {townname} npc` を使って偽の「NPC」住民をサーバータウン町長として配置します。ほとんどのサーバーのスポーンエリアを守るには通常これで十分です。
 >
->Then Bob leaves Server Town and creates his own town. Using the `/townyadmin set mayor {townname} npc` command Bob can flip back and forth between towns.
+>そして、ボブはサーバータウンを離れ、自分の町を作ります。`/townyadmin set mayor {townname} npc` コマンドを使ってボブは町を行き来することができます。
 >
->Bob doesn't have to leave his town to add players to the Server Town though! He can use `/townyadmin town {townname} add {playername}` to add players to the Server Town or set default_town_name: 'Server_Town' in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
+>ボブはサーバータウンにプレイヤーを追加するために自分の町を出る必要はありません。`/townyadmin town {townname} add {playername}`また、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml)でdefault_town_name: 'Server_Town' を設定することもできます。
 >
->Bob can also add the NPC town into a nation using /ta nation {nation} add {town}.
+>ボブは、 `/ta nation {nation} add {town}` を使って、NPCの町を国に追加することもできます。
 
 
-As of Towny 0.95.1.0 mayors have the ability to set titles (prefixes) and surnames (postfixes) to the residents of their town. This is done with:
+Towny 0.95.1.0では、町長は町の住民に肩書き（Prefix）と名字（Postfix）を設定できるようになりました。これを行うには以下の通りです:
 
 -   `/town set title {name} titlegoeshere`
 -   `/town set surname {name} surnamegoeshere`
 
-[]()Outlaws
+[]()無法者
 -----------
 
-As of Towny 0.92.0.0, towns (typically mayors by default, but possibly other town ranks,) can set a list of Outlaws. Outlaws are set using `/town outlaw [add/remove] [name]` and the command requires the `towny.command.town.outlaw` permission node. Outlaws can be any player and do not have to be in a town or nation. 
+Towny 0.92.0.0では町(デフォルトでは町長ですが、他の町のランクの場合もあります)は無法者リストを設定することができます。無法者を設定するには`/town outlaw [add/remove] [name]` を使用しそのコマンドには`towny.command.town.outlaw` 権限ノードが必要です。無法者はどのプレイヤーでも可能で町や国にいる必要はありません。 
 
-If the newly-minted outlaw is a member of your town they will be kicked. Towns that have themselves set to Open-status (anyone can join using the `/town join` command,) can use the outlaw list to prevent these players from joining their town freely. Players cannot spawn to public towns which consider them outlaws.
+その無法者が自分の町のメンバーであった場合、そのプレイヤーキックされます。オープン状態(`/town join` コマンドで誰でも参加できる状態)になっている町は無法者リストを使ってこれらのプレイヤーが参加できないようにすることができます。無法者とされたパブリックタウンには、プレイヤーはスポーンできません。
 
-Players that enter into a town where they are considered to be an outlaw will see a warning-title-message informing them. If a player is online and they are made into an Outlaw they will see a message in chat. 
+無法者と思われるプレイヤーが町に入ると、それを知らせる警告-タイトル-メッセージが表示されます。オンライン中のプレイヤーが無法者にされた場合、チャットにメッセージが表示されます。
 
-Outlaws can be jailed if they die in the town where they are considered to be an outlaw. This requires the `jail.is_jailing_attacking_outlaws` option in the Towny [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) to be set to true. It also requires the person who's done the killing to have the `towny.outlaw.jailer` permission node. It also requires the town to own at least one jail plot. By default only Mayors, Assistants and Sheriff ranks have the `towny.outlaw.jailer` permission node. 
+無法者は無法者として指名されている町で死亡した場合は刑務所に入ることができます。これにはTownyの[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml)の`jail.is_jailing_attacking_outlaws` オプションがtrueに設定されている必要があります。また殺人を犯した人が`towny.outlaw.jailer` という権限ノードを持っている必要があります。また、町が少なくとも1つの刑務所区画を所有している必要があります。デフォルトでは町長、アシスタント、保安官の3つのランクのみが`towny.outlaw.jailer` 権限ノードを持っています。
 
-A town member can view their town's outlaw list using `/town outlawlist`. Anyone can view any town's outlawlist using `/town outlawlist {townname}`
+町のメンバーは`/town outlawlist`を使って自分の町の無法者リストを見ることができます。誰でも`/town outlawlist {townname}` を使って任意の町の無法者リストを見ることができます。
 
-As of Towny 0.96.4.0 you can optionally have outlaws teleport away from the towns they're not allowed in. When `allow_outlaws_to_enter_town` is set to false in the Towny [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) outlaws will be teleported away. The `outlaw_teleport_warmup` setting will determine how quickly this will happen, when set to 0 it will be instant or it can be any number of seconds.
+Towny 0.96.4.0ではオプションで無法者が入ってはいけない町からテレポートで逃げることができます。Towny [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`allow_outlaws_to_enter_town` がfalseに設定されていると無法者はテレポートで逃げていきます。`outlaw_teleport_warmup` の設定によりどのくらいの速さでテレポートされるかが決まります。
 
-[]()Nations
+[]()国
 -----------
 <p><a href="https://www.youtube.com/watch?v=A8DD8050SUI"><img alt="Click here for Major Graft's Towns & Nations Video" src="https://img.youtube.com/vi/A8DD8050SUI/0.jpg" align=right height="200"></a>
-A nation is a collection of towns (or just one town) with one town as the capital. The mayor of that capital is the king. A nation can join the war event, as well as ally other nations. A nation also has it's own bank. It can also tax the towns that belong to it. 
+国とは、1つの町を首都とする町の集まり（または1つの町だけ）である。その首都の町長が国王になります。国は、戦争イベントに参加したり、他の国と同盟を結んだりすることができます。また、国は独自の銀行を持っており、国に属する町に課税することもできます。
 
-Nations can also have a spawn reached using `/nation spawn` which if the nation is considered 'Public' can be reached by nearly any non-enemy players. The nation spawn can be restricted to the capital in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_nation_settings.capital_spawn` otherwise the spawn point can be anywhere in the nation. 
+国は`/nation spawn` を使ってスポーンに到達することができます。国が「パブリック」とされている場合は敵ではないほとんどのプレイヤーが到達することができます、国のスポーンは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`global_nation_settings.capital_spawn` で首都に制限することができますが、そうでなければスポーンポイントは国のどこにでもあります。
 
-Two nations can decide to join in an alliance, which allows them to be protected from friendly fire, help on each others plots (if the plot's perm line allows allies,) and to help each other in war. As of 0.91.0.0, you may restrict nation alliances to be 2-way only. So that Nation A cannot consider Nation B an ally unless the Nation B also considers Nation A an ally. You may turn this setting on in the config: `war.disallow_one_way_alliance`, which defaults to false. 
+2つの国が同盟を結ぶことで見方からの攻撃を防いだり、お互いの区画で協力したり(区画の権限の行で同盟が許可されている場合)、戦争でお互いを助け合ったりすることができます。0.91.0.0では国家間の同盟を2方向のみに制限することができます。つまり国家Aは国家Bが国家Aを味方にしない限り国家Bを味方にすることができません。この設定をコンフィグでオンにすることができます。`war.disallow_one_way_alliance` デフォルトではfalseです。
 
-Also, as of 0.91.0.0, you may restrict who can create, join and maintain a nation by requiring a minimum number of residents. See the Global Town Settings section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). 
+また、0.91.0.0からは、住民の数を最低限必要とすることで、国を作る人、参加する人、維持する人を制限することができるようになりました。[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) のGlobal Town Settingsのセクションを参照してください。
 
-As of 0.92.0.0, you may set a maximum distance between the nation capital and towns which are allowed to join the nation. See the Global Town Settings section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). 
+0.92.0.0より、国家の首都と国家に参加できる町の間の最大距離を設定できるようになりました。[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) のグローバルタウン設定の項を参照してください。
 
-As of 0.93.0.0, nations can grant a NationZone which surrounds the towns which are members. This is enabled at `global_nation_settings.nationzone.enable` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). NationZones are just like normal wilderness except the only players which can modify the area are members of the nation. This can be useful to prevent greifing near to towns who have a nation. NationZones can be increased in size by increasing the population of the nation using the NationLevels in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml), you can optionally make the capital town have a larger NationZone. NationZones can be disabled during war time in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_nation_settings.nationzone.war_disables`. 
+0.93.0.0では国家はメンバーの町を取り込むように国家ゾーンを付与することができます。これは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`global_nation_settings.nationzone.enable` で有効になります。国家ゾーンは通常荒野と同じですが、そのエリアを変更できるプレイヤーはその国のメンバーだけです。この機能は国がある町の近くで強奪を防ぐのに役立ちます。国家ゾーンは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) にある国家レベルを使って国家の人口を増やすことで大きくすることができます。国家ゾーンは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`global_nation_settings.nationzone.war_disables` 戦争中に無効にすることができます。
 
-As of 0.96.2.0 you can configure a maximum number of residents per-town if they do not have a nation, at `global_town_settings.maximum_number_residents_without_nation`. When set above 0 towns will have to form nations to add more residents.
+0.96.2.0 では、`global_town_settings.maximum_number_residents_without_nation` で国を持たない場合の町ごとの最大住民数を設定することができます。0以上に設定すると町は住民を増やすために国を作らなければなりません。
 
-Nations can grant many perks to their towns which can increase as the nation population increases, these include:
+国は自分の町に多くの特典を与えることができ、それは国の人口が増えるにつれて特典も増えていきます。以下の通りです:
 
--   Bonus townblocks to be claimed.
--   Cheaper town upkeep costs.
--   Larger surrounding NationZones.
--   An increased outpost limit.
+-   保護できるボーナスタウンブロックの増加
+-   町の維持費が安くなります。
+-   周囲の国家ゾーンが広くなります。
+-   前哨地の上限が増えます。
 
-[]()Kings
+[]()国王
 ---------
 
-Kings lead Nations and are the mayor of the capital city. Kings have their permission nodes configurable via [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml. Kings can decide which ranks their residents fall into, in their nation. This can be a Nation Assistant or any other custom ranks created by the server admin in the townyperms.yml file. Kings can see the available ranks using `/nation ranklist` command. Players are ranked using `/nation rank {add|remove} {playername} {rankname}`. A player can have more than one rank assigned, allowing admins to create diverse nation-roles such as bankers, inviters for the king to choose for their trusted residents. 
+王は国を統率し首都の町長を務めます。国王は[Townyの権限](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).ymlで設定できる権限ノードがあります。国王は自分の国の住民がどのランクに入るかを決めることができます、これは国のアシスタントであったり、サーバー管理者がtownyperms.ymlファイルで作成したカスタムランクであったりします。国王は`/nation ranklist` コマンドで利用可能なランクを見ることができます。プレイヤーのランク付けは`/nation rank {add|remove} {playername} {rankname}` で行います。1人のプレイヤーには複数のランクを割り当てることができまので、管理者は銀行家や招待者などの多様な国の役割を作り、王が信頼できる住民を選ぶことができます。
 
-Kings have the ability to set titles (prefixes) and surnames (postfixes) to the residents of the towns they have in their nation. This is done with:
+国王は、自分の国にある町の住民に称号(Prefix)と名字(Postfix)を設定することができます。これは以下の方法で行います。
 
 -   `/nation set title {name} titlegoeshere`
 -   `/nation set surname {name} surnamegoeshere`
 
-Typing the commands with nothing after the player's name resets the title or surname to blank.
+プレイヤーの名前の後ろに何もつけずにコマンドを入力するとタイトルや苗字が空白になります
 
-[]()Configuring Townyperms.yml and the Roles of the Ranks Within
+[]()Townyperms.ymlの設定とその中のランクの役割について
 ----------------------------------------------------------------
 
-As of Towny 0.82.0.0 Towny has a permission configuration file, [TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml, located in the towny\settings\ folder. This system pushes permissions directly to Bukkit and works along side all other perms plugins. It allows you to define sets of permissions based upon a players status (nomad/resident/mayor/king). You can also assign additional permissions based upon any assigned town/nation ranks (assistant/vip etc). This system is not limited to Towny permission nodes. You can assign any permissions for any plugins in its groups. This file allows admins to decide what each player-rank can do. Some ranks are assigned automatically:
+Towny 0.82.0.0移行、Townyは権限設定ファイル[Townyの設定](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).ymlをtowny\settings\ フォルダー内に配置しています。このシステムは権限を直接Bukkitにプッシュし、他のすべての権限プラグインと一緒に動作します。これによりプレイヤーステータス(遊牧民/住民/町長/国王)に応じた権限のセットを定義することができます。また、町や国のランク(アシスタントやVIPなど)に応じて、追加の権限を割り当てることもできます。このシステムはTownyの権限ノードに限定されるものではありません。グループ内のプラグインにも権限を割り当てることができます。このファイルでは、管理者が各プレイヤーランクのできることを決めることができます。いくつかのランクは自動的に割り当てられます:
 
--   Players without towns are Nomads.
--   Players in towns are Residents.
--   Owners of towns are Mayors.
--   Owners of nations are Kings.
+-   町に所属してないプレイヤーは「遊牧民」
+-   町に所属しているプレイヤーは「住民」
+-   町の所有者は「町長」
+-   国の所有者は「国王」
 
-Some ranks are assigned by Mayors or Kings, and supplement the ranks the players already have:
+いくつかのランクは、町長や国王によって割り当てられ、プレイヤーが既に持ってるランクを補うものです:
 
--   Mayors can make a resident a Town Assistant.
--   Kings can make a resident a Nation Assistant.
--   Mayors and kings can grant admin-created ranks, allowing for diverse customization.
-    -   A player can attain many Supplemental ranks from their mayor or king, allowing for diverse nation/town-roles.
-    -   Examples of this would be town-builders, town-bankers, nation-bankers, town-inviters, etc.
+-   町長は住民を町のアシスタントにすることができます。
+-   国王は住民を国のアシスタントにすることができます。
+-   町長や国王は、管理者が作成したランクを付与することができ、様々なカスタマイズが可能です。
+    -   プレイヤーは、町長や国王から多くの補助的なランクを得ることができ、様々な国や町の役割を持つことができます。
+    -   例えば、建築家、町の銀行家、国の銀行家、町の招待者などです。
 
-A resident of a town can see the ranks within their town using `/town ranklist`. A mayor can use `/town rank {add|remove} {playername} {rankname}` to give a player a new rank within their town. A king can use `/nation rank {add|remove} {playername} {rankname}` to give a player a new rank within their nation.
+ある町の住民は、 `/town ranklist`で自分の町内のランクを見ることができます。町長は`/town rank {add|remove} {playername} {rankname}` を使って、プレイヤーに自分の町内での新しいランクを与えることができます。国王は`/nation rank {add|remove} {playername} {rankname}` を使って、自分の区の野中でプレイヤーに新しいランクを与えることができます。
 
 []()Configuring Mayor and King Titles, Town and Nation Names
 ------------------------------------------------------------
 
-Towny gives you the ability to customize the naming scheme applied to Mayors, Kings, Towns, Capital Cities and Nations. This is done with two sections in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) 
+Townyでは、町長、国王、町、首都、国に適用される名前の付け方をカスタマイズすることができます。これは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の2つのセクションで行われます。
 
-[]()Configuring town_level and nation_level
+[]()town_levelとnation_levelの設定
 ------------------------------------------------------------
 
-#### town_level:
+#### 町のレベル:
 
--   The basic layout of the townLevel lines are as follows:
+-   town_levelの行の基本的なレイアウトは以下の通りです:
 
 ```
   - numResidents: 1
@@ -216,25 +217,25 @@ Towny gives you the ability to customize the naming scheme applied to Mayors, Ki
     debtCapModifier: 1.0
 ```
 
-These are read as follows:
-| variable | description | 
+これらは以下のように読み解きます:
+| 変数 | 説明 | 
 | ---- | ---- | 
-|`numresidents: 1` | This is how many residents a town needs to reach the town_level.|
-|`namePrefix: ''`| This is added to the front of the town name. | 
-|`namePostfix: ' (Settlement)'` | This is added to the end of the town name.| 
-|`mayorPrefix: 'Hermit '` | This is added to the front of the mayor's name. |
-|`mayorPostfix: ''`| This is added to the end of the mayor's name. |
-|`townBlockBuyBonusLimit: 0` | This is the maximum number of plots which the town can buy using /town buy bonus. <br> Requires `town.max_purchased_blocks_uses_town_levels` set to true in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). |
-|`townBlockLimit: 16`| This overrides the `town_block_ratio` config setting and decides how many townblocks a town gets.<br> Requires `town_block_ratio: '0'` set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). |
-|`upkeepModifier: 1.0`| Use a higher multiplier to increase the upkeep as towns get more residents.<br> Does not affect servers with `town_plotbased_upkeep:true` in which case it is based off of plot-count rather than resident-count, *unless* you've also got `town_plotbased_upkeep_affected_by_town_level_modifier:true` )|
-|`townOutpostLimit: 1`| This is how many outposts a Town can claim.<br> Requires `limit_outposts_using_town_and_nation_levels` set to true in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). | 
-|`debtCapModifier: 1.0`| When `debt_cap_uses_town_levels` is set to true in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml), the `debt_cap` `override` price will be multiplied by the debtCapModifier in the town_level. (Ex: debtCapModifier of 3.0 and debt_cap.override of 1000.0 would set a debtcap of 3.0 x 1000 = 3000.)|
+|`numresidents: 1` | 町がtown_levelに達するために必要な住民の数です。|
+|`namePrefix: ''`| 町名の先頭に表示される名前 | 
+|`namePostfix: ' (Settlement)'` | 町名の末尾に表示される名前| 
+|`mayorPrefix: 'Hermit '` | 町長の名前の前に表示される名前 |
+|`mayorPostfix: ''`| これは町長の名前の末尾に表示される名前 |
+|`townBlockBuyBonusLimit: 0` | これは町が/town buy bonusを使って購入できる区画の最大数 <br>  [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`town.max_purchased_blocks_uses_town_levels` がtrueに設定されている必要があります。 |
+|`townBlockLimit: 16`| これらの設定の `town_block_ratio` を上書きして、町が獲得するタウンブロックの数を決定します。 <br> [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で設定された`town_block_ratio: '0'` が必要です。 |
+|`upkeepModifier: 1.0`| 町の住民が増えるにつれて維持費が増えるように高い倍率を使用します。 <br> `town_plotbased_upkeep:true` が設定されているサーバーには影響しません。この場合、`town_plotbased_upkeep_affected_by_town_level_modifier:true` が設定されていない限り、住民数ではなく区画数に基づいて維持費の請求が行われます。 |
+|`townOutpostLimit: 1`| 町が保護できる前哨地の数を指定します。<br> [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`limit_outposts_using_town_and_nation_levels` を設定する必要があります。 | 
+|`debtCapModifier: 1.0`| [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`debt_cap_uses_town_levels`がtrueに設定されていると`debt_cap` の`override` の価格はtown_levelのdebtCapModifierに乗算されます。 (例:debtCapModifierが3.0、debt_cap.overrideが1000.0の場合debtcapは3.0 x 1000 = 3000となります。)|
 
--   The two levels above are for towns of 1 and 2 residents. When a town is created the mayor's new town has (Settlement) added to the end of his townname and he is given the prefix of Hermit. When the mayor gets a second resident his town becomes Townname (Hamlet) and he receives the prefix of Chief.
+-   上のnumresidentsの1と2は次のtown_levelに必要な住民の数です。町が作られると、町長の新しい町には町名の末尾にSettlement(集落)が追加され、Hermit(隠者)という接頭語が与えられます。町長に2人目の住民の得るとその町の町名がHamlet(集落)となり、彼にはChief(チーフ)という接頭語が与えられます。
 
 #### nation_level:
 
--   The basic layout of the nationLevel lines are as follows:
+-   nationLevel行の基本的なレイアウトは以下の通りです:
 
 ```
         -   numResidents: 10
@@ -264,351 +265,350 @@ These are read as follows:
             nationBonusOutpostLimit: 3
 ```
 
-These are read as follows:
-| variable | description | 
+これらは以下のように読み解きます:
+| 変数 | 説明 | 
 | ---- | ---- | 
-|`numResidents: 10`| This is how many residents a nation must have to reach the nation level.|
-|`capitalPrefix: ''`| This is added to the front of the capital city of the nation.|
-|`capitolPostfix: ''`| This is added to the end of the capital city of the nation.|
-|`namePrefix: 'Federation of '`| This is added to the front of the nation name.|
-|`namePostfix: ' (Nation)'`| This is added to the end of the nation name.|
-|`kingPrefix: 'Count '`| This is added to the front of the nation-leader.|
-|`kingPostfix: ''`| This is added to the end of the nation-leader's name.|
-|`townBlockLimitBonus: 10`| This is the number of bonus townblocks given to a town when they join a nation.|
-|`upkeepModifier: 1.0`| Use a higher multiplier to increase the upkeep as nations get more residents (unless you use `town_plotbased_upkeep:true` in which case it is based off of plot-count rather than resident-count.)|
-|`nationTownUpkeepModifier: 1.0`| Joining a nation will lower/raise how much town upkeep your town pays. This multiplier is calculated after all other multipliers have their effect on the town upkeep cost. When set at 1.0, there is no change to upkeep.|
-|`nationZonesSize: 2`| How many plots wide the NationZone is surrounding a town.|
-|`nationBonusOutpostLimit: 2`| How many outposts more that the town can claim on top of it's usual limit.|
+|`numResidents: 10`| 国家がnation_levelに達するために必要な住民数です。|
+|`capitalPrefix: ''`| 国の首都名の先頭に表示される名前|
+|`capitolPostfix: ''`| 国の首都名の末尾に表示される名前|
+|`namePrefix: 'Federation of '`| 国名の先頭に表示される名前|
+|`namePostfix: ' (Nation)'`| 国名の末尾に表示される名前|
+|`kingPrefix: 'Count '`| これは、国のリーダーの名前の先頭に表示されます。|
+|`kingPostfix: ''`| これは国のリーダーの名前の末尾に表示されます。|
+|`townBlockLimitBonus: 10`| これは、町が国に参加する際に与えられるボーナスタウンブロックの数です。|
+|`upkeepModifier: 1.0`| 国の住民数が増えれば増えるほど維持費も高くなります。高い倍率を使用します。(ただし、`town_plotbased_upkeep:true` を使用している場合は、住民数ではなくプロット数に基づいて計算されます。)|
+|`nationTownUpkeepModifier: 1.0`| 国に参加すると、あなたの町が支払う町の維持費が増減します。この乗数は、他のすべての乗数が町の維持費に影響を与えた後に計算されます。1.0に設定されている場合、維持費に変化はありません。|
+|`nationZonesSize: 2`| 国のゾーンが町を囲んでいる幅が何区画あるか|
+|`nationBonusOutpostLimit: 2`| 通常の制限に加えて町が保護できる前哨地の数|
 
 ------------------------------------------------------------------------
 
-[]()How Towns Grow
+[]()町の成長
 ==================
 
-[]()Starting a Town
+[]()町の始める
 -------------------
 
-Mayors start towns using the command `/town new {townname}`. This will often require an amount of money set in the config at `price_new_town`.
+町長は`/town new {townname}` というコマンドで町を作ります。これには多くの場合、コンフィグの`price_new_town`で設定された金額が必要となります。
 
-The townblock they are standing in will be the home block for the town, the exact spot/position will be the spawn point for the town. A mayor can move the spawn point within the homeblock using `/t set spawn`. The homeblock can be moved to another claimed townblock using `/t set homeblock`.
+町長が立っているタウンブロックがその町のホームブロックとなり、その場所や位置がその町のスポーンポイントとなります。町長は`/t set spawn` でホームブロック内のスポーンポイントを移動できます。ホームブロックは `/t set homeblock` を使って他の保護しているタウンブロックに移動できます。
 
-More townblocks can be claimed using `/town claim`. These townblocks need to be directly adjacent to already claimed townblocks, unless it is an [outpost](#outposts).
+より多くのタウンブロックは`/town claim` を使って保護することができます。これらのタウンブロックは[前哨地](#outposts) 出ない限り既に保護されているタウンブロックに直接隣接している必要があります。
 
-[]()Joining Towns
+[]()町への参加
 -----------------
 
-There are two ways to join towns, the first is by being invited by a Mayor or a Town assistant. The second is by joining an open town. 
+町に参加するには2つの参加方法があります。1つ目は町長や町のアシスタントから招待されること、2つ目は開いている町から参加する方法です。
 
-Mayors and assistants can add players to their town with the command `/town add {playername}`. The player will receive a prompt to either `/accept` or `/deny` the invitation. 
+町長やアシスタントは`/town add {playername}` というコマンドでプレイヤーを自分の町に加えることができます。プレイヤーには招待状を`/accept` または`/deny` するプロンプトが表示されます。
 
-Mayors can set their towns to open using `/town toggle open`. A player who isn't in a town already can use the command `/town join {townname}` to join open towns. Open towns can be viewed using the `/town list by open`.
+町長は`/town toggle open` で自分の町をオープン(公共化)することができます。タウンに入っていないプレイヤーは、`/town join {townname}` というコマンドでオープンした町に入ることができます。オープンした町は`/town list by open` で見ることができます。
 
-When residents join towns they increase the number of townblocks accessible to the mayor for claiming.
+住民が町に参加すると、町長が申請できるタウンブロックの数が増えます。
 
 ------------------------------------------------------------------------
 
-[]()Plot System of Land Ownership
+[]()土地所有権の区画システム
 =================================
 
-[]()Town Blocks
+[]()タウンブロック
 ---------------
 
-Towny provides a server admin a hands-off approach to block-protection. Block protection is broken down into plots of land, called townblocks, which by default are 16x16x256 (the full height of the world.) Think of them as cells on a uniform grid, all aligned and with no space in between each other, every one the same size. Townblocks are claimed by town mayors who can then sell/give individual plots to their town's residents.
+Townyでは、サーバー管理者がブロック保護を行うことができます。ブロック保護は、タウンブロックと呼ばれる土地の区画に分かれており、デフォルトでは16x16x256(ワールドの全高)の大きさになっています。これは、均一なグリッド状のセルのようなもので、すべて整列しており、お互いの間にはスペースがなく、それぞれ同じ大きさになっています。タウンブロックは町長によって所有され、町長はその町の住民に個々の区画を売ったり与えたりすることができます。
 
-As of Towny 0.95.1.0 it is possible to store MetaData on a townblock, see [here](https://github.com/TownyAdvanced/Towny/wiki/Configuring-Metadata-in-Towns-and-Townblocks) for details.
+Towny0.95.1.0ではタウンブロックにメタデータを保存することができます。 詳細は[こちら](https://github.com/TownyAdvanced/Towny/wiki/Configuring-Metadata-in-Towns-and-Townblocks) をご覧ください。
 
-### []()Town Block Size
+### []()タウンブロックの大きさ
 
-You change the townblock size in [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `town_block_size: 16`. **Changing this value is suggested only when you first install Towny.** Doing so after entering data will shift things unwantedly. Using smaller value will allow higher precision, at the cost of more work setting up. Also, extremely small values will render the caching system used by Towny useless (it is not recommended to go below 4.) Each cell is (`town_block_size` x `town_block_size` x 256) in size, with 256 being from bedrock to clouds.
+タウンブロックの大きさは、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の `town_block_size: 16`. で変更します **この値を変更するのは、Townyを最初にインストールしたときだけにしましょう。** データを入力した後に変更すると意図しないズレが生じます。この値を小さくすることでより高い精度を得ることができますが、その分、設定に手間がかかります。また、極端に小さい値に設定すると、Townyが採用しているキャッシュシステムが使えなくなります(4以下は推奨しません)。各セルは(`town_block_size` x `town_block_size` x 256)の大きさで256は岩盤から雲までを表します。
 
-### []()Claiming Townblocks
+### []()タウンブロックの保護
 
-Towns' residents can claim townblocks for the town as long as they have the right permission nodes. By default this is restricted to Mayors and people with the Assistant rank. The player uses `/town claim` or `/town claim #` or `/town claim rect|circle #|auto` or `/town claim auto` to claim townblocks for their town. 
+町の住民は、適切な権限ノードを持っていれば町の為にタウンブロックを保護することができます。デフォルトでは町長とアシスタントに限定されています。プレイヤーは`/town claim` または`/town claim #` または`/town claim rect|circle #|auto` または`/town claim auto` を使って自分の町のタウンブロックを保護します。 
 
-|command | result|
+|コマンド | 結果|
 |:----:|:----|
-|`/town claim`| Claims one plot, where the player is standing.|
-|`/town claim #` | Claims a square with a radius equal to the given #, sometimes down-sizing the radius to make a perfect square, surrounding the command user.|
-|`/town claim rect #` | Claims a square with a radius equal to the given #, sometimes down-sizing the radius to make a perfect square, surrounding the command user.|
-|`/town claim rect auto` | Claims all possible townblocks in a square shape, centered around the command user.|
-|`/town claim circle #` | Claims a circle with a radius equal to the given #, sometimes down-sizing the radius to make a perfect circle, surrounding the command user. | 
-|`/town claim circle auto` | Claims all possible townblocks in a circle shape, centered around the command user. | 
-|`/town claim auto` | Claims all possible townblocks in a square shape centered around the command user.|
+|`/town claim`| プレイヤーが立っている場所で、1つの区画を保護します。|
+|`/town claim #` | 与えられた # に等しい半径を持つ正方形を保護します。時には半径を縮小して完全な正方形を作り、コマンドユーザーを囲みます。|
+|`/town claim rect #` | 与えられた # に等しい半径を持つ正方形を保護します。時には半径を縮小して完全な正方形を作り、コマンドユーザーを囲みます。|
+|`/town claim rect auto` | コマンドユーザーを中心に可能な限りすべてのタウンブロックを正方形で保護します。|
+|`/town claim circle #` | 与えられた # に等しい半径の円を保護します。時には半径を縮小し完全な円を作りコマンドユーザーを囲みます。 | 
+|`/town claim circle auto` | コマンドユーザーを中心に、可能な限り円形にタウンブロックを保護します。 | 
+|`/town claim auto` | コマンドユーザーを中心に、可能な限り正方形でタウンブロックを保護します。|
 
-Using the `/town` command will list how many townblocks are available to be claimed. 
+`/town` を使うと、保護可能なタウンブロックの数が一覧表示されます。
 
-As of 0.95.0.0 you may set a refund amount for unclaiming townblocks at `economy.new_expand.price_claim_townblock_refund`, it is not recommended that this be set at or higher than the cost to claim a townblock.
+Towny 0.95.0.0以降ではタウンブロックを取り消す際返金額を`economy.new_expand.price_claim_townblock_refund` で設定することができますが、これをタウンブロックを取り消すためのコスト以上に設定することは推奨されません。
 
-As of 0.95.0.0 you may make the cost of claiming townblocks increase at `economy.new_expand.price_claim_townblock_increase`. When set to 1 this is deactivated. 1.3 means +30% to every bonus claim block cost. Cost increase can be seen in `/towny prices` output.
+Towny 0.95.0.0以降ではタウンブロックを保護するた際のコストを`economy.new_expand.price_claim_townblock_increase` で増加させることができます。1に設定されていると、これは無効になります。1.3に設定すると、すべてのボーナス保護ブロックのコストが+30%になります。コストの増加は、`/towny prices`の出力で見ることができます。
 
-As of 0.96.3.0 you can set the maximum price that the `economy.new_expand.price_claim_townblock_increase` can reach. This is set at `economy.new_expand.max_price_claim_townblock` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
+Towny 0.96.3.0以降では`economy.new_expand.price_claim_townblock_increase` が到達できる最大の価格を設定することができます。これは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`economy.new_expand.max_price_claim_townblock` で設定します。
 
-### []()Setting How Many Town Blocks A Town Receives
+### []()タウンブロック数の設定
 
-You can change how many town blocks a town gets to claim. This is done in two places. Towny checks first in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at ` town_block_ratio: 8 ` and by default gives a town 8 townblocks per resident. You can override this by setting ` town_block_ratio: 0 ` and using the town_level section of the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) More information on the town_level line and how to configure it is [here.](#configuring-town_level-and-nation_level)
+町が保護できるタウンブロックの数を変更することができます。これは、2箇所で行われます。Townyはまず[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の中の ` town_block_ratio: 8 ` をチェックし、デフォルトで住民1人あたり8個のタウンブロックを与えることができます。` town_block_ratio: 0 ` を設定し[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) のtown_levelセクションを使用することで、これを上書きすることができます。town_level行の詳細と設定方法は[こちら](#configuring-town_level-and-nation_level) にあります。
 
 ### []()Buying Townblocks
 
-Mayors can buy townblocks using `/town buy bonus {amount}`. There are two methods you can limit how many townblocks can be purchased by a town:
+町長は`/town buy bonus {amount}`を使ってタウンブロックを購入することができます。1つの町が購入できるタウンブロックの数を制限する方法は2つあります。:
 
-1. If `town.max_purchased_blocks_uses_town_levels` is set to false: the max is set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `max_purchased_blocks: '0'`.
-2. If `town.max_purchased_blocks_uses_town_levels` is set to true: the max is dictated via the town_level's `townBlockBuyBonusLimit` setting, allowing towns with more residents to purchase more townblocks.
+1. `town.max_purchased_blocks_uses_town_levels` がfalseに設定されている場合:[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`max_purchased_blocks: '0'` で最大値が設定されています。
+2. If `town.max_purchased_blocks_uses_town_levels` がtrueに設定されている場合:town_levelの`townBlockBuyBonusLimit` 設定によって最大値が決定され、より多くの住民を持つ町がより多くのタウンブロックを購入できるようになります。
 
-The price of a bought townblock is also set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `price_purchased_bonus_townblock: '25.0'`. The price can be configured to increase with each purchase using the `price_purchased_bonus_townblock_increase: '1.0'` config setting. Using this feature, mayors can grow their town without needing new residents. Increasing costs can be seen in `/town buy bonus` output.
+購入したタウンブロックの価格は[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`price_purchased_bonus_townblock: '25.0'` でも設定されています。また、購入するたび価格が上がるように設定するには、`price_purchased_bonus_townblock_increase: '1.0'`という設定で購入するたびに価格が上がるように設定できます。この機能を使うと町長は新しい住民を必要とせずに町を大きくすることができます。コストの増加は`/town buy bonus` 出力で確認できます。
 
-As of Towny 0.96.3.0 you can set a maximum price that the `price_purchased_bonus_townblock_increase` will be able to go to. This is set at `economy.new_expand.price_purchased_bonus_townblock_max_price` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
+Towny 0.96.3.0では、`price_purchased_bonus_townblock_increase` に上限を設定することができるようになりました。これは、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の中の`economy.new_expand.price_purchased_bonus_townblock_max_price` で設定します。
 
-[]()Plot Groups
+[]()区画グループ
 ---------------
-Plots can be grouped together into _plot groups_. This allows plots to be sold/bought and manipulated as if it were one Plot. To create a group a player must have the proper permissions to operate on it. The player then stands in the plot and executes: `/plot group add {group_name}`, Towny will add the plot you're standing in, into a group if it exists, or create a new one if a group with that name doesn't exist. Simply repeat the command `/plot group add {same_group_as_above}` while standing in other plots to add those plots to the group. 
+区画をまとめて「区画グループ」を作ることができます。これにより、あたかも1つの区画であるかのように、区画の売買や操作を行うことができます。グループを作るためには、プレイヤーはそのグループを操作するための適切な権限を持っていなければなりません。プレイヤーはその区画に立って次のように実行中します。`/plot group add {group_name}` を実行するとTownyはあなたが立っている区画を、グループが存在する場合はグループに追加しその名前のグループが存在しない場合は新しいグループを作成します。他の区画に立っているときに`/plot group add {same_group_as_above}` というコマンドを繰り返せば、それらの区画がグループに追加されます。
 
-Most of the other commands used to manipulate plots are the same with one exception, instead of starting with the prefix `/plot`, plot group operations start with the `/plot group` prefix. For example to set a property for sale you do `/plot fs 10000`, but for a plot group named highlands you would do `/plot group fs 10000`. Perms, types and others follow this convention. See `/plot group ?` for full command list.
+プロットを操作するための他のコマンドはほとんど同じですが、1つだけ例外があります。それは、区画グループの操作は、接頭辞`/plot` で始まるのではなく接頭辞`/plot group` で始まるということです。例えばある物件を売りに出す場合は、`/plot fs 10000` としますがhighlandsというなめの区画グループの場合は、`/plot group fs 10000` とします。権限や種類などはこの規則に従います。完全なコマンドリストは`/plot group ?` を参照してください。
 
-[]()Plot Types
+[]()区画の種類
 --------------
 <p><a href="https://www.youtube.com/watch?v=7nB8kUDkV-A"><img alt="Click here for Major Graft's Video about Plot Types" src="https://img.youtube.com/vi/7nB8kUDkV-A/0.jpg" align=right height="200"></a>
-Players can use `/town plots {townname}` to view the counts of various plot types in a town. Towny post-0.75 has added plot types besides the default. This is to give mayors more control over their towns. 
+プレイヤーは`/town plots {townname}` を使って、ある町の様々な種類の区画の数を見ることができます。0.75以降のTownyでは、デフォルト以外の区画の種類をが追加されています。ｋろえは、町長が自分の町をよりコントロールできるようにするためです。
 
-As of Towny 0.95.1.0 you can configure costs to set plot types at `plot_type_costs` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
+Towny 0.95.1.0以降では、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml)の`plot_type_costs` で、区画の種類を設定するためのコストを設定することができます。
 
-The plot types are as follows:
+区画の種類は以下の通りです:
 
-### []()Default Plots
+### []()デフォルトの区画
 
-These plots do not need any specific command to be designated. They are put up for sale with `/plot forsale {$$}`. A plot which is not of default type can be reset to a default plot with `/plot set reset`.
+これらの区画は、指定するための特定のコマンドを必要としません。これらの区画は`/plot forsale {$$}` で売りに出されています。デフォルトタイプでない区画は`/plot set reset` でデフォルトの区画に戻すことができます。
 
-### []()Shop Plots
+### []()ショップ区画
 
-Shop plots are designated with `/plot set shop`. A mayor can use `/town set shopprice {$$}` to set how much shop plots are sold at by default. This can be overridden when a mayor puts the actual plot up for sale with `/plot forsale {$$}`. A mayor can also charge an additional shoptax with `/town set shoptax {$$}`. This tax is charged in addition to the normal plottax.
+ショップ区画は`/plot set shop` で指定します。町長は`/town set shopprice {$$}` を使ってお店の区画がデフォルトでいくらで売られるか設定できます。この設定は、町長が`/plot forsale {$$}` で実際の区画を売りに出すときに上書きすることができます町長は`/town set shoptax {$$}` で追加のショップ税を課すこともできます。この税金は通常の区画税に加えて請求されます。
 
-### []()Arena Plots
+### []()アリーナ区画
 
-Arena plots are designated with `/plot set arena.` PVP is on all the time in arena plots as well as friendly-fire damage. Town health regen is also disabled in arena plots.
+アリーナ区画は`/plot set arena.` で指定されます。アリーナ区画ではPvPが常に行われ、フレンドリーファイアによるダメージも発生します。アリーナ区画では町のヘルスリジェネ(体力回復効果)も無効化されます。
 
-### []()Embassy Plots
+### []()大使館区画
 
-Embassy plots are designated with `/plot set embassy`. A mayor can use `/town set embassyprice {$$}` to set how much embassy plots are sold at by default. This can be overriden when a mayor puts the actual plot up for sale with `/plot forsale {$$}`. A mayor can also charge an additional embassytax with `/town set embassytax {$$}`. This tax is charged in addition to the normal plottax. An embassy plot can be bought by any player, whether they are in a town or not, as long as they have the `towny.command.plot.claim` permission node. The townblock remains owned by the host-town and a mayor from the host-town can take the plot from the owner at any time. Embassy plots can also be changed into shop plots, allowing for larger shop towns, where many different towns' players can set up shops. When a player leaves a town they do not lose ownership of their plots if those plots are set to be Embassy plots.
+大使館区画は`/plot set embassy` で指定します。町長は`/town set embassyprice {$$}` 使って、大使館の区画がデフォルトでいくらで売られるかを設定することができます。この設定は、町長が実際の区画を`/plot forsale {$$}` で売りに出すときに上書きすることができます。町長は`/town set embassytax {$$}` で追加の大使館税を課すこともできます。このぜ金は通常の区画税に加えて請求されます。大使館の区画は`towny.command.plot.claim` という権限ノードを持っていれば町にいるか同課にかかわらず、どのプレイヤーでも購入することができます。タウンブロックの所有権はホストする町にあり、ホストしている町の町長はいつでも所有者からプロットを奪うことができます。大使館区画はショップ区画に変更することもできます。これにより大きな商店街を作ることができ様々な町のプレイヤーがショップを開くことができます。プレイヤーが町を離れても、大使館区画に設定されていればその土地の所有権は失われません。
 
-### []()Wilds Plots
+### []()荒野区画
 
-Wilds plots are designated with `/plot set wilds`. A wilds plot allows residents to destroy the blocks found on the wild ignore ID list. This includes ores, trees, flowers, mushrooms and other harvestable blocks by default. 
-It does not include stone, dirt, grass and other terrain blocks. It is useful for creating tree farms, and protecting the terrain around a town, while still allowing residents to cut trees and explore caves. 
+荒野区画は`/plot set wilds`で指定します。荒野区画では住民は荒野無視IDリストにあるブロックを破壊することができます。デフォルトでは鉱石、木、花、キノコ、その他の収穫可能なブロックが含まれます。石、土、草、その他の地形ブロックは含まれません。植林場を作ったり、町の周囲の地形を保護しつつ、住民が木を切ったり洞窟を探検したりするのに便利です。
 
-A player can use `/towny wildsblocks` to see a server's allowed wilds plots blocks.
+プレイヤーは`/towny wildsblocks` を使って、サーバーで許可されている荒野区画のブロックを見ることができます。
 
-Setting up wilds plots can be slightly complex, here are instructions.
+荒野区画の設定は少し複雑ですがここではその手順を説明します。
 
 <blockquote>
 
-1.  Navigate to your towny\data\worlds\WORLDNAME.txt file
-2.  Set:
+1.  towny\data\worlds\WORLDNAME.txtにアクセスします。
+2.  以下のように設定します:
     -   unclaimedZoneBuild=false
     -   unclaimedZoneDestroy=false
 
-3.  Configure the unclaimedZoneIgnoreIds line to include the blocks you would like players to break/build.
-4.  Go to the Wilds plots you can set using `/plot set wilds`
+3.  unclaimedZoneIgnoreIds行を設定して、プレイヤーに破壊/設置してもらいたいブロックを入れます。
+4.  荒野区画に移動して`/plot set wilds` を使用し設定します。
 
-By default residents will have build/destroy enabled for them, you can also set allies or outsiders perms if you want non-town-members to use the Wilds plots.
+デフォルトでは住民は設置/破壊が有効になっています。町の住民以外の人に荒野区画を使用させたい場合は、同盟国や部外者の権限を設定することもできます。
 </blockquote>
 
-### []()Inn Plots
+### []()宿区画
 
-Inn plots are designated with `/plot set inn`. Inns are most useful when the `deny_bed_use` setting is true in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). This setting makes it so that players cannot use beds in plots they do not personally own, *except* when that plot is an Inn plot.
+宿区画は`/plot set inn` で指定します。宿区画は[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`deny_bed_use` の設定がtrueのときに最も有効です。この設定はプレイヤーが個人的に所有していない区画ではベッドを使用できないようにします。ただしそのプロットが宿区画である場合は例外です。 This setting makes it so that players cannot use beds in plots they do not personally own, *except* when that plot is an Inn plot.
 
-Inn plot allows anyone to use a bed to set their `/res spawn` and spawn on death locations. However, Inn plots cannot be used by enemies of your nation.
+宿区画では、誰でもベッドをつかって`/res spawn` や死亡時のスポーンの位置を設定することができます。ただし、自国の敵がこの区画を使用することはできません。
 
-### []()Jail Plots
+### []()刑務所区画
 
-Jail plots are designated with `/plot set jail`.
+刑務所区画は`/plot set jail` で指定できます。
 
-Players can become jailed if:
--   The player's mayor/sheriffs send them to jail using the `/t toggle jail [jailnumber] [residentname] {days}` command.
--   An attacker who attacks a town which considers him an Enemy (Nation-relationship) dies in that Town. He is sent to the first available Jail plot of the defending town.
--   An attacker who attacks a town which considers him an Outlaw dies in that Town by a player with the `towny.outlaw.jailer` permission node. He is sent to the first available Jail plot of the defending town. In the config `jail.is_jailing_attacking_outlaws` must be true.
+プレイヤーは以下の場合に刑務所に入ることができます:
+-   プレイヤーの町長や保安官が`/t toggle jail [jailnumber] [residentname] {days}` コマンドを使って、プレイヤーを刑務所に送ります。
+-   自分を敵(国家関係)とみなすプレイヤーが町を攻撃しその町で死亡すると防衛側の町の最初に空いている刑務所区画に送られます。
+-   無法者リストに入っているプレイヤーが町を攻撃して`towny.outlaw.jailer` 権限ノードを持っているプレイヤーがその町で死亡すると防衛側の町の最初に空いている刑務所区画に送られます。設定では、`jail.is_jailing_attacking_outlaws` がtrueでなければなりません。
 
-Jailed players become unjailed if:
--   they leave their town and become a nomad,
--   the mayor/sheriff unjails them,
--   the player pays a bail amount to the town which jailed them, (using: `/resident jail paybail`)
--   they manage to escape the jail plot and the town and get into Wilderness.
+監禁されたプレイヤーは以下の場合、監禁が解除されます:
+-   自分の町を出て遊牧民になる。
+-   町長/保安官が監禁を解除する。
+-   プレイヤーが自分を投獄した町に保釈金を支払う。(使用方法: `/resident jail paybail`)
+-   刑務所と町から逃げ出して荒野に入る。
 
-In addition:
--   Jailed players cannot teleport.
--   Jailed players cannot use Ender Pearls unless enabled in the config.
--   Jailed players who die are sent back to their prescribed jail plot.
--   Jailed players do not give monetary payouts when they are killed.
--   Jailed players show their jailed status in the `/res [playername]` screen, along with the town they are jailed in.
--   It is suggested you make a new town rank in the townyperms.yml called Sheriff, and give that rank the `towny.command.town.toggle.jail` node. Newly generated townyperms.yml files will contain this rank by default.
--   There is a list in the config at `jail.blacklisted_commands` where you can set a list of commands which jailed players cannot use.
+加えて:
+-   監禁されたプレイヤーはテレポートできません。
+-   監禁されているプレイヤーは、設定で有効にしていない限り、エンダーパールを使用できません。
+-   監禁されていたプレイヤーは、死亡した場合、所定の刑務所区画に戻されます。
+-   監禁されているプレイヤーは、殺されても金銭的な報酬は得られません。
+-   監禁されているプレイヤーは、`/res [playername]` の画面で監禁されている状態と監禁されている町が表示されています。
+-   townyperms.ymlの中に保安官という新しいタウンランクを作りそのランクに`towny.command.town.toggle.jail` ノードを与えることをおすすめします。新しく生成されたtownyperms.ymlファイルにはデフォルトでこのランクが含まれます。
+-   `jail.blacklisted_commands` には監禁されたプレイヤーが使用できないコマンドリストが設定されています。
 
-### []()Farm Plots
+### []()農場区画
 <p><a href="https://www.youtube.com/watch?v=gJihLaYeWR4"><img alt="Click here for Major Graft's Video about Plot Types" src="https://img.youtube.com/vi/gJihLaYeWR4/0.jpg" align=right height="200"></a></p>
 
-Farm plots are designated with `/plot set farm`. A Farm plot players to only build/destroy blocks designated in the Towny [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_town_settings.farm_plot_allow_blocks`. By default this list includes: ```BAMBOO,BAMBOO_SAPLING,JUNGLE_LOG,JUNGLE_SAPLING,JUNGLE_LEAVES,OAK_LOG,OAK_SAPLING,OAK_LEAVES,BIRCH_LOG,BIRCH_SAPLING,BIRCH_LEAVES,ACACIA_LOG,ACACIA_SAPLING,ACACIA_LEAVES,DARK_OAK_LOG,DARK_OAK_SAPLING,DARK_OAK_LEAVES,SPRUCE_LOG,SPRUCE_SAPLING,SPRUCE_LEAVES,BEETROOTS,COCOA,CHORUS_PLANT,CHORUS_FLOWER,SWEET_BERRY_BUSH,KELP,SEAGRASS,TALL_SEAGRASS,GRASS,TALL_GRASS,FERN,LARGE_FERN,CARROTS,WHEAT,POTATOES,PUMPKIN,PUMPKIN_STEM,ATTACHED_PUMPKIN_STEM,NETHER_WART,COCOA,VINE,MELON,MELON_STEM,ATTACHED_MELON_STEM,SUGAR_CANE,CACTUS,ALLIUM,AZURE_BLUET,BLUE_ORCHID,CORNFLOWER,DANDELION,LILAC,LILY_OF_THE_VALLEY,ORANGE_TULIP,OXEYE_DAISY,PEONY,PINK_TULIP,POPPY,RED_TULIP,ROSE_BUSH,SUNFLOWER,WHITE_TULIP,WITHER_ROSE,CRIMSON_FUNGUS,CRIMSON_STEM,CRIMSON_HYPHAE,CRIMSON_ROOTS,MUSHROOM_STEM,NETHER_WART_BLOCK,BROWN_MUSHROOM,BROWN_MUSHROOM_BLOCK,RED_MUSHROOM,RED_MUSHROOM_BLOCK,SHROOMLIGHT,WARPED_FUNGUS,WARPED_HYPHAE,WARPED_ROOTS,WARPED_STEM,WARPED_WART_BLOCK,WEEPING_VINES_PLANT,WEEPING_VINES,NETHER_SPROUTS``` 
+農場区画は`/plot set farm` で指定できます。農場区画のプレイヤーは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`global_town_settings.farm_plot_allow_blocks` で指定されたブロックのみを設置/破壊することができます。デフォルトのリスト: ```BAMBOO,BAMBOO_SAPLING,JUNGLE_LOG,JUNGLE_SAPLING,JUNGLE_LEAVES,OAK_LOG,OAK_SAPLING,OAK_LEAVES,BIRCH_LOG,BIRCH_SAPLING,BIRCH_LEAVES,ACACIA_LOG,ACACIA_SAPLING,ACACIA_LEAVES,DARK_OAK_LOG,DARK_OAK_SAPLING,DARK_OAK_LEAVES,SPRUCE_LOG,SPRUCE_SAPLING,SPRUCE_LEAVES,BEETROOTS,COCOA,CHORUS_PLANT,CHORUS_FLOWER,SWEET_BERRY_BUSH,KELP,SEAGRASS,TALL_SEAGRASS,GRASS,TALL_GRASS,FERN,LARGE_FERN,CARROTS,WHEAT,POTATOES,PUMPKIN,PUMPKIN_STEM,ATTACHED_PUMPKIN_STEM,NETHER_WART,COCOA,VINE,MELON,MELON_STEM,ATTACHED_MELON_STEM,SUGAR_CANE,CACTUS,ALLIUM,AZURE_BLUET,BLUE_ORCHID,CORNFLOWER,DANDELION,LILAC,LILY_OF_THE_VALLEY,ORANGE_TULIP,OXEYE_DAISY,PEONY,PINK_TULIP,POPPY,RED_TULIP,ROSE_BUSH,SUNFLOWER,WHITE_TULIP,WITHER_ROSE,CRIMSON_FUNGUS,CRIMSON_STEM,CRIMSON_HYPHAE,CRIMSON_ROOTS,MUSHROOM_STEM,NETHER_WART_BLOCK,BROWN_MUSHROOM,BROWN_MUSHROOM_BLOCK,RED_MUSHROOM,RED_MUSHROOM_BLOCK,SHROOMLIGHT,WARPED_FUNGUS,WARPED_HYPHAE,WARPED_ROOTS,WARPED_STEM,WARPED_WART_BLOCK,WEEPING_VINES_PLANT,WEEPING_VINES,NETHER_SPROUTS``` 
 
-Players can use `/towny farmblocks` to see a list of a server's farmblocks.
+プレイヤーは`/towny farmblocks` を使ってサーバーの農場のブロックリストを見ることができます。
 
-Who can build/destroy these blocks is still determined by the plot's perm line seen in the `/plot perm` screen. This means that if B=rnao, anyone can plant/place the allowed blocks in the plot. If the B=r--- then only town residents can plant/place the allowed blocks. 
+誰がこれらのブロックを設置/破壊できるかは、`/plot perm` 画面で見られる区画の権限によって決まります。つまりB=rnaoであれば、誰でもその区画に許可されたブロックを植えたり置いたりすることができます。B=r---の場合、町の住民だけ許可されたブロックを植えたり置いたりすることができます。
 
-If admins want, they can add FARMLAND to the allowed blocks list, which will allow anyone allowed via the perm line to also make farmland with a hoe. By default FARMLAND is not included and only admins/mayors/assistants will be able to create farmland with a hoe. Towny already protects farmland from being stomped into grass, so farmland will only return to dirt if it is not irrigated. 
+管理者が望めば、FARMLANDを許可ブロックリストに追加することができ、権限で許可された誰もがクワで農地を作ることができるようになります。デフォルトではFARMLANDは含まれておらず、管理者・町長・アシスタントのみがクワで農地を作ることができます。Townyはすでに農地が踏みつけられても草にならないように保護しているので、農地で灌漑を行わなければ土に戻ります。
 
-Farm plots also allow player to kill animals in the plot. In order to kill the configured animals list the player must be able to break wheat blocks on the plot. The list of animals is set in the config at `global_town_settings.farm_animals`. By default this list includes `PIG,COW,CHICKEN,SHEEP,MOOSHROOM`.
+農場区画ではプレイヤーが区画内の動物を殺すこともできます。動物リストに指定されている動物を殺すには、プレイヤーは区画で小麦ブロックを壊すことができなければなりません。動物のリストはConfigの`global_town_settings.farm_animals` で設定されています。デフォルトでは`PIG,COW,CHICKEN,SHEEP,MOOSHROOM` がリストに含まれています。
 
 
-### []()Bank Plots
+### []()銀行区画
 
-Bank plots are designated with `/plot set bank`. Bank plots can be used to limit town and nation bank depositing/withdrawing. By default this setting is off but can be turned on at `bank.is_banking_limited_to_bank_plots ` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) Bank plots are more useful for other plugins which would want to limit their banking features to within Towny bank plots.
+銀行の区画は`/plot set bank` で指定します。銀行区画は、町や国の銀行への入出金を制限するために使用できます。デフォルトではこの設定はオフになっていますが[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`bank.is_banking_limited_to_bank_plots ` でオンにすることができます。銀行区画は、銀行機能をTownyの銀行区画内に限定したい他のプラグインにとって、より便利です。
 
-[]()Outposts
+[]()前哨地
 ------------
 
-Normally townblocks are claimed around the home block, always connected to the town's other townblocks. To claim a townblock out in the wilderness or in another world, a mayor or assistant must claim an outpost. In order for players to claim outposts, the config must be set to `allow_outposts: true` and players require `towny.town.claim.outpost` in their permission node group. The outpost list can be viewed by using `/town outpost list` command. The spawn point inside of an outpost townblock can be moved using the `/t set outpost` command.
+通常、タウンブロックはホームブロックを中心に保護され、常にその町の他のタウンブロックとつながっています。荒野や別の世界にあるタウンブロックを保護するには、町長やアシスタントが前哨地を保護するためにはコンフィグを`allow_outposts: true` に設定し、プレイヤーの権限をノードグループに`towny.town.claim.outpost` を入れる必要があります。前哨地のリストは`/town outpost list` コマンドで見ることができます。前哨地のタウンブロック内のスポーンポイントは`/t set outpost` コマンドで移動できます。
 
-The residents of the Town can teleport to outposts to using `/town outpost x|name|name:x`
+町の住民は、`/town outpost x|name|name:x` を使って前哨地にテレポートすることができます。
 
->-   with x being a number 1 - however many outposts the town has
->-   where name is the plot name of the outpost (seen in `/t outpost list` and set using `/plot set name {name}`.) 
->-   where name:1asdasda - useful for when a plot name begins with a number.
+>-   xは1 - その町が持っている前哨地の数です。
+>-   nameは前哨地の区画名 (`/t outpost list` で確認でき、`/plot set name {name}` で設定できます。) 
+>-   ここでの名前:1asdasda - 区画名が数字で始めるときに便利です。
 
 
-An admin can configure how many outposts a player can claim, this is set in your permissions plugin's info/option/meta node section using the towny_maxoutposts: {number} info node. [See here.](https://github.com/TownyAdvanced/Towny/wiki/Towny-Permission-Nodes) 
+管理者はプレイヤーが保護できる前哨地の数を指定できます。これは権限プラグインのinfo/option/meta nodeセクションでtowny_maxoutposts: {数字} 情報ノードで設定します。[こちらをご覧ください](https://github.com/TownyAdvanced/Towny/wiki/Towny-Permission-Nodes) 
 
-Alternatively, as of 0.93.0.0, you can use the config.yml's town_level and nation_level maxoutpost values to give larger towns more outposts to claim, and bonus outposts to towns in nations. This requires enabling the feature in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `global_town_settings.limit_outposts_using_town_and_nation_levels`.
+また、0.93.0.0からはconfig.ymlのtown_levelとnation_levelのmaxoutpostの値を使って、大きな町には保護できる前哨地を増やし、国の中にはボーナス前哨地を与えることができるようになりました。これには、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`global_town_settings.limit_outposts_using_town_and_nation_levels` でこの機能を有効にする必要があります。
 
-An admin can also set a number of residents required by a town before they can claim outposts, using the `minimum_amount_of_residents_in_town_for_outpost` setting. By default there is no resident requirement. 
+管理者は`minimum_amount_of_residents_in_town_for_outpost` という設定を使って、前哨地を神聖する前に町が必要とする住民の数を設定することもできます。デフォルトでは住民の数は必要ありません。
 
-Outposts cannot be claimed too close to other home blocks, just like when a mayor starts a town they cannot be too close. The exact number is set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `min_distance_from_town_homeblock: 5`. In the default setting an outpost cannot be claimed within 5 townblocks of any other homeblock. 
+前哨地は他のホームブロックに近すぎると保護できません。町長が町を作るときに近すぎると保護できないのと同じです。正確な数値は[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で設定されており`min_distance_from_town_homeblock: 5` となっています。デフォルトの設定では、前哨地は他のホームブロックから5タウンブロック以内では保護できません。
 
-You can also configure how close an outpost can get to any other town's plots using `town.min_distance_for_outpost_from_plot`. 
+また、`town.min_distance_for_outpost_from_plot` を使って、前哨地が他の町の区画にどれだけ近づけるかを設定できます。
 
-You can also set the cost of claiming an outpost in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `price_outpost: 500.0`. 
+また、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`price_outpost: 500.0` で前哨地を保護する際のコストを設定することができます。 
 
-[]()Buying and Selling Land
+[]()土地の購入と売却
 ----------------
 <p><a href="https://www.youtube.com/watch?v=kiOb2dxu0Zw"><img alt="Click here for Major Graft's Plot Claiming Video" src="https://img.youtube.com/vi/kiOb2dxu0Zw/0.jpg" align=right height="200"></a>
-Land is sold by Mayors to Residents that are a part of their town. `using_economy: true` must be set in [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) in order for costs to be applied. Mayors have a command used in game to set the cost of all the plots that are set for sale hence-forth.
+土地は町長から自分の町の一部である住民に販売します。コストを適用するには[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`using_economy: true` が設定されてなければなりません。町長は今後販売されるすべての区画のコストを設定するコマンドをゲーム内で使用できます。
 
 <blockquote>
 
 -   `/town set plotprice {$} `
-    -   This sets the cost of newly-set-for-sale plots, already set-for-sale plots keep their costs. 
-    -   If it is not set, the plots will cost $0 by default.
+    -   これは、新しく売りに出される区画のコストを設定します。
+    -   設定されていない場合、デフォルトでは区画のコストは0ドルになります。
 </blockquote>
-To put a plot up for sale a mayor, while standing in the plot, type `/plot forsale {optional cost}`. The resident would then type `/plot claim` (while standing in the plot,) to buy it.
+区画を売りに出すには、町長がその区画に立った状態で、`/plot forsale {optional cost}` と入力します。住民はそれを買うために、(その区画に立ったまま)`/plot claim` と入力します。
 
-[]()Using the Maps
+[]()地図の使い方
 ------------------
 
-The map in towny displays the grid system of plots. The map can be viewed once using `/towny map` one time or you can set the map to show every time you move from one block to another:
+Townyのマップは、区画のグリッドシステムを表示します。土地は、`/towny map` を使って一度だけ見ることもできますし、ブロックを移動するたびに地図を表示するように表示するように設定することもできます:
 
->-   Use `/resident toggle map` to turn it on or off.
+>-   オン/オフを切り替えるには`/resident toggle map` を使用します。
 
-A larger version of the map can be seen using `/towny map big`.
+地図の拡大版は、`/towny map big` で見ることができます。
 
-[]()Plot Regeneration & Unclaimed Plots
+[]()区画の再生と保護の区画
 ---------------------------------------
 
-There are 4 options for affecting townblocks/plots.
+タウンブロックや区画に影響を与える方法は4つあります。
 
-### []()Reverting unclaimed townblocks to their original state on unclaim
+### []()保護を解除したタウンブロックを未保護の元の状態に戻す
 
-When a town plot is unclaimed (by a player using `/t unclaim` or through upkeep) it will slowly begin to revert to a pre-town state. Blocks will slowly change back to a snapshot taken of the plot when it was first claimed. A townblock must revert completely before the snapshot of the townblock is removed. If townblock is reclaimed mid-revert, a new snapshot is not taken and if the townblock is unclaimed again it will revert to the original snapshot.
+町の区画が(`/t unclaim` を使ったプレイヤーや維持費によって)保護されなくなるとゆっくりと町になる前の状態に戻り始めます。ブロックは、その区画が最初に保護されたときのスナップショットにゆっくりと戻っていきます。タウンブロックのスナップショットが削除される前にタウンブロックが完全に元に戻る必要があります。復帰の途中でタウンブロックが保護された場合、新しいスナップショットは取られず、再びそのタウンブロックが保護されない場合は元のスナップショットに戻ります。
 
->-   Disabling this feature is done in the towny\data\worlds\worldname.txt @ `usingPlotManagementRevert=false`,
->-   or by using `/tw toggle revertunclaim` while standing in the world you want to toggle it in.
->-   Disabling this feature for new worlds is done in the config at `new_world_settings.plot_management.revert_on_unclaim.enabled`.
+>-   この機能を無効にするには、towny\data\worlds\worldname.txt で`usingPlotManagementRevert=false` に設定します。
+>-   または、この機能を無効にしたいワールドに立っているときに`/tw toggle revertunclaim` を使ってください
+>-   新しいワールドでこの機能を無効にするにはConfigで`new_world_settings.plot_management.revert_on_unclaim.enabled` に設定します。
 
-You can configure certain block types you don't want restored to prevent players exploiting regen for diamond ores.
+復元してほしくないブロックの種類を設定することでプレイヤーがダイヤモンド鉱石のためにリジェネを悪用するのを防ぐことができます。
 
->-   Block types to not restore are configured in `plotManagementIgnoreIds` in the world's txt file towny\data\worlds\worldname.txt.
->-   Defaults for new worlds are set in the config at `new_world_settings.plot_management.revert_on_unclaim.block_ignore`
+>-   復元しないブロックの種類は、ワールドのtxtファイル towny\data\worlds\worldname.txt の `plotManagementIgnoreIds` で設定します。
+>-   新しいワールドのデフォルトは、Configの中の`new_world_settings.plot_management.revert_on_unclaim.block_ignore` で設定されます。
 
-### []()Deleting pre-defined blocks on unclaim
+### []()保護解除時の定義済みブロックの削除
 
-When a town plot is unclaimed (by a player using `/t unclaim` or through upkeep) block materials matching a list will be deleted within that townblock. This can be useful for deleting all signs within a townblock, ensuring any chests locked with Lockette or Deadbolt signs are unlocked.
+町の区画が(プレイヤーが`/t unclaim` を使って、または維持費によって)保護されなくなると、その区画内でリストにマッチしたブロック素材が削除されます。これはタウンブロック内のすべての看板を削除して、LocktteやDeadblotの看板でロックされたチェストを確実にアンロックするのに便利です。
 
->-   Disabling this feature is done in the towny\data\worlds\worldname.txt @ `usingPlotManagementdelete=false`
->-   Disabling this feature for new worlds is done in the config at `new_world_settings.plot_management.block_delete.enabled`
+>-   この機能を無効にするには、towny\data\worlds\worldname.txt の`usingPlotManagementdelete=false` に設定します。
+>-   新しい世界でこの機能を無効するにはConfigで`new_world_settings.plot_management.block_delete.enabled` に設定します。
 
-You can configure the list of Material names to be removed on a per-world basis.
+ワールドごとに削除するマテリアル名のリストを設定することができます。
 
->-   The materials listed in the towny\data\worlds\worldname.txt @ `plotManagementDeleteIds=` will be removed from the townblock.
->-   Defaults for new worlds are set in the config at `new_world_settings.plot_management.block_delete.unclaim_delete`
+>-   towny\data\worlds\worldname.txt の`plotManagementDeleteIds=` に記載されている素材がタウンブロックから削除されます。
+>-   `new_world_settings.plot_management.block_delete.unclaim_delete` で設定されます。
 
-### []()Plot-Owners' and Mayors' `/plot clear` command
+### []()区画のオーナーと'町長'の`/plot clear` コマンド
 
-A feature available only to Town Mayors on public town land: `/plot clear`. This command is meant to be used after a plot was personally owned by a resident, who either moved to another plot or left town. By default this list includes only signs, useful for mayors to remove sign-protection on doors, chests, furnaces, dispensers and trapdoors given via Lockette or Deadbolt.
+公共の町の土地で町長のみが利用できる機能: それが`/plot clear` です。このコマンドは住民が個人的に所有していた区画が、別の区画に移ったり、町を離れたりした後に使用することを想定します。デフォルトではこのリストには看板だけが含まれており、町長はLocktteやDeadboltで与えられたドア、チェスト、かまど、ディスペンサー、トラップドアの看板による保護を解除するのに便利です。
 
-A player can use `/towny plotclearblocks` to see which blocks will be removed when /plot clear is used.
+プレイヤーは`/towny plotclearblocks` を使って/plot clear が使われたときにどのブロックが取り除かれるかを知ることができます。
 
->-   Disabling this feature is done in the in the towny\data\worlds\worldname.txt @ `usingPlotManagementMayorDelete=false` or via the `/tw toggle plotcleardelete` command, in the applicable world.
->-   Disabling this feature for new worlds is done in the config at `new_world_settings.plot_management.mayor_plotblock_delete.enabled`
+>-   この機能を無効にするには該当するワールドの towny\data\worlds\worldname.txt の `usingPlotManagementMayorDelete=false` や、`/tw toggle plotcleardelete` コマンドで行います。
+>-   新しい世界でこの機能を無効にするには`new_world_settings.plot_management.mayor_plotblock_delete.enabled` に設定します。
 
-You configure the list of Material names to be removed when this command is used.
+このコマンドが使われたときに削除されるマテリアル名のリストを設定します。
 
->-   The list of blockIDs is listed in the towny\data\worlds\worldname.txt @ `plotManagementMayorDelete=`
->-   Defaults for new worlds are set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `new_world_settings.plot_management.mayor_plotblock_delete.mayor_plot_delete`
+>-   ブロックIDのリストは towny\data\worlds\worldname.txt の `plotManagementMayorDelete=` にあります。
+>-   新しいワールドのデフォルトは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`new_world_settings.plot_management.mayor_plotblock_delete.mayor_plot_delete` で設定されています。
 
-As of Towny 0.79.1.0, players can use this command within plots they personally own.
+Towny 0.79.1.0より、プレイヤーは自分が所有する区画内でこのコマンドを使用することができるようになりました。
 
-### []()Wilderness Regeneration
+### []()荒野の再生
 
-The wilderness explosion regeneration has two settings:
+荒野の爆発再生には2つの設定があります。
 
-#### Entity Explosions
-This feature regenerates explosions made by entities, such as TNT, Creepers, WitherSkulls, EnderDragons and others (it is a configurable list.) These settings are copied to the individual world files, so you must make changes per world.
+#### エンティティの爆発
+この機能は、TNTやクリーパーなどのエンティティによる爆発を再生します。
 
->-   Disabling this feature for entity explosions is done in the in the towny\data\worlds\worldname.txt @ `usingPlotManagementWildRegen=true`
->-   or by using '/tw toggle revertentityexpl' while standing in the world you want to toggle it in.
->-   Disabling this feature for new worlds is done in the config at `new_world_settings.plot_management.wild_revert_on_mob_explosion.enabled`
->-   The list of entities whose explosions will revert is set in the towny\data\worlds\worldname.txt @ `PlotManagementWildRegenEntities`
->-   The default list applied to new worlds is set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) @ `new_world_settings.plot_management.wild_revert_on_mob_explosion.entities`
+>-   エンティティの爆発に対してこの機能を無効にするには、towny\data\worlds\worldname.txt の `usingPlotManagementWildRegen=true`で行います。
+>-   またはワールド内で'/tw toggle revertentityexpl' 使用してください。
+>-   新しいワールドでこの機能を無効にするには設定で`new_world_settings.plot_management.wild_revert_on_mob_explosion.enabled` に設定します。
+>-   爆発が元に戻るエンティティのリストはtowny\data\worlds\worldname.txt の `PlotManagementWildRegenEntities` で設定されています。
+>-   新しいワールドに適用されるデフォルトのリストは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の `new_world_settings.plot_management.wild_revert_on_mob_explosion.entities` で設定されています。
 
-#### Block Explosions
-As of Towny 0.96.3.0 you can now specify a list of blocks whose explosions will be reverted (think: beds in the nether,) again per-world with the default for new worlds set in the config.
+#### ブロックの爆発
+Towny 0.96.3.0では、Configで設定された新しいワールドのデフォルトを使用して爆発を元に戻すブロックのリストをワールドごとに指定できるようになりました(例:ネザーのベッド)。
 
->-   Disabling this feature for block explosions is done in the in the towny\data\worlds\worldname.txt @ `usingPlotManagementWildRegenBlocks=true`
->-   or by using '/tw toggle revertblockexpl' while standing in the world you want to toggle it in.
->-   Disabling this feature for new worlds is done in the config at `new_world_settings.plot_management.wild_revert_on_mob_explosion.enabled`
->-   The list of blocks whose explosions will revert is set in the towny\data\worlds\worldname.txt @ `PlotManagementWildRegenBlocks` 
->-   The default list applied to new worlds is set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) @ `new_world_settings.plot_management.wild_revert_on_block_explosion.blocks`
+>-   ブロックの爆発に対してこの機能を無効にするには、towny\data\worlds\worldname.txt の `usingPlotManagementWildRegenBlocks=true` で行います。
+>-   または、ワールドにいるときに'/tw toggle revertblockexpl' を使って設定します。 
+>-   新しい世界でこの機能を無効にするにはConfigで`new_world_settings.plot_management.wild_revert_on_mob_explosion.enabled` とします。
+>-   爆発が元に戻るブロックのリストは、towny\data\worlds\worldname.txt の `PlotManagementWildRegenBlocks` で設定されています。
+>-   新しいワールドに適用されるデフォルトのリストは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の `new_world_settings.plot_management.wild_revert_on_block_explosion.blocks` で設定されています。
 
 
-#### Explosion revert delay
-You can configure how quickly the blocks will regenerate, specifically how much time in between each block being reverted.
+#### 爆発復帰の遅延
+ブロックの再生速度、具体的には各ブロックが元に戻るまでの時間を設定できます。
 
->-   The timer is changed in the towny\data\worlds\worldname.txt @ `usingPlotManagementWildRegenDelay=5`
->-   The default for new worlds is set in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `new_world_settings.plot_management.wild_revert_on_mob_explosion.delay`
+>-   タイマーは towny\data\worlds\worldname.txt の `usingPlotManagementWildRegenDelay=5` で設定されています。
+>-   新しいワールドのデフォルトは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の `new_world_settings.plot_management.wild_revert_on_mob_explosion.delay` で設定されています。
 
 ------------------------------------------------------------------------
 
-[]()How Towny Lets Players Protect Their Blocks
+[]()プレイヤーがブロックを守るためのTownyの仕組み
 ===============================================
 
-Towny's genius is the way it lets players protect themselves. An admin doesn't need to go around protecting land for players, and players can't run rampant claiming massive amounts of land without working for it and building their towns. 
+Townyの天才的なところは、プレイヤーが自分で自分を守ることができるところです。管理者はプレイヤーのために土地を守る必要はありません。またプレイヤーは働いて町を作ることなしに大量の土地を保護して暴走することはできません。
 
->Available in Towny 0.77.0.0 and onward are per-plot permissions. When a plot is claimed by a mayor for their town using `/town claim` the plot will receive the perm line seen in the `/town` status screen. When a plot is claimed by a resident from a town using `/plot claim` the plot will receive the perm line see in the `/res` status screen. The owner of the plots can set different perms to different plots. To view a plots perm type `/plot perm` and to set a plots' perms use `/plot set perm`.
+>Towny 0.77.0.0 以降では区画単位の権限が利用可能です。町長が`/town claim` を使って自分の町のために区画を保護すると、その区画は`/town` のステータス画面に表示される権限を確認することができます。ある住民が`/plot claim` を使って区画を保護するとその区画は`/res` のステータス画面に表示される権限を確認することができます。区画の所有者は区画ごとに異なる権限を設定することができます。区画の権限を見るには`/plot perm` と入力し区画の権限を設定するには`/plot set perm` と入力します。
 
-The first concept you need to digest are the 4 perm-types and 4 groups.
+最初に消化しなければならない概念は、4つの権限と4つのグループです。
 
-[]()Towny Plot Perms
+[]()Townyの区画の権限
 --------------------
 
-There are 4 permission-type values, which can be set for personal plots and for town plots as well (town permissions can be set by the mayor and affect plots who are not owned by any player.) The basic command for this is either `/resident set perm` or `/town set perm` followed by the proper flags for each permission. 
+権限の種類には4つの値があり、個人の区画と町の区画に設定できます(町の権限は町長が設定でき、どのプレイヤーも所有していない区画にも影響します)。権限を操作する基本的なコマンドは、`/resident set perm` または`/town set perm` のどちらかで、その後に各権限に適したフラグを設定します。
 
-Players can see the server's switch blocks by using the `towny switches` command.
+プレイヤーは、`towny switches` コマンドを使って、サーバーのスイッチブロックを表示できます。
 
-Players can see the server's item_use items by using the `towny itemuse` command.
+プレイヤーは、`towny itemuse` コマンドを使って、サーバーのitem_useのアイテムを表示できます。
 
-### []()Perm-Types
+### []()権限の種類
 
-The 4 permission-types available are Build, Destroy, Switch and Itemuse.
+許可タイプには、Build(設置)、Destroy(破壊)、Switch(スイッチ)、Itemuse(アイテムの使用)の4種類があります。
 
--   Build allows players to add blocks in your town/plot.
+-   Buildでは、プレイヤーは、自分の町や区画にブロックを追加することができます。
 
--   Destroy allows players to remove blocks in your town/plot, or in some cases alter the states of existing blocks (think changing redstone repeater settings.)
+-   Destroyでは、プレイヤーは、自分の町や区画にあるブロックを撤去したり、場合によっては既存のブロックの状態を変更したりすることができます。(レッドストーン・リピーターの設定変更など)
 
--   Switch covers the use of:
+-   Switchは次の使用をカバーします:
     -   CHEST,
     -   SHULKER_BOXES, 
     -   TRAPPED_CHEST,
@@ -639,229 +639,229 @@ The 4 permission-types available are Build, Destroy, Switch and Itemuse.
     -   LODESTONE,
     -   RESPAWN_ANCHOR,
     -   TARGET
-    -   .... or any other type of block which is clicked on.
+    -   .... またはクリック可能なその他の種類のブロック
 
--   Itemuse covers the use of:
+-   Itemuseは、次の使用をカバーしています:
     -   MINECARTS,
     -   BOATS,
     -   ENDER_PEARL,
     -   FIREBALL,
     -   CHORUS_FRUIT,
     -   LEAD
-    -   .... or any other type of item which is used in some manner.
+    -   .... または何らかの方法で使用される他の種類のアイテム
 
-- ItemUse and Switch lists have the follow pre-configured catch-all groups you can add to them: BOATS,MINECARTS,WOOD_DOORS,PRESSURE_PLATES,FENCE_GATES,TRAPDOORS,SHULKER_BOXES,BUTTONS.
-- Note: Vehicles like MINECARTS and BOATS can be added to the switch_ids. If you want to treat other rideable mobs like switches add SADDLE to protect HORSES, DONKEYS, MULES, PIGS, STRIDERS (This is not recommended, unless you want players to not be able to re-mount their animals in towns they cannot switch in.)
+- ItemUseリストとSwitchリストには、以下のようなキャッチオールグループがあらかじめ設定されており、それらを追加することができます:BOATS,MINECARTS,WOOD_DOORS,PRESSURE_PLATES,FENCE_GATES,TRAPDOORS,SHULKER_BOXES,BUTTONS.
+- 注意:MINECARTSやBOATSなどの乗り物はswitch_idに追加できます。乗馬可能なMobをSwitchのように扱いたい場合は、HORSES, DONKEYS, MULES, PIGS, STRIDERSを保護するためにSADDLEを追加してください。(乗り換えられない町でプレイヤーが動物を再騎乗できないようにした場合を除き、これは推奨されません。)
 
-### []()Perm-Groups
+### []()権限のグループ
 
 <a href="https://www.youtube.com/watch?v=xeam2H-wEz8"><img alt="Click here for Major Graft's Towns & Nations Video" src="https://img.youtube.com/vi/xeam2H-wEz8/0.jpg" align=right height="200"></a>
 
-Each permission-type has 4 perm-groups to which the pemissions can be set for. 
+各権限の種類には4つの権限の種類があり、その権限に設定することができます。
 
-The four perm-groups are:
+4つの権限グループがあります:
 
-- Friend/Resident
-- Town/Nation
-- Ally
-- Outsider
+- Friend/Resident(友達/住民)
+- Town/Nation(町/国)
+- Ally(同盟)
+- Outsider(部外者)
 
-These are displayed on your `/resident` perm line as **FTAO** and stand for **F**riend, **T**own, **A**lly, **O**utsider. For residents the Friend group consists of a player's friend list and Town consists of townmembers. 
+これらは`/resident` の権限に**FTAO** と表示され、**F**riend, **T**own, **A**lly, **O**utsiderの頭文字をとったものです。住民の場合、フレンドリーグループはプレイヤーのフレンドリストで構成され、町は町のメンバーで構成されています。
 
-For towns, the perm line reads **RNAO**, with R representing **R**esidents (players in that town) and **N**ation representing residents of towns in your nation. 
+町の場合、権限には**RNAO**と書かれており、Rは**R**esidents (その町のプレイヤー) **N**ation は自国の町の住民を表しています。
 
-Mayors need to use `/t set perm resident blah on/off` instead of `/t set perm friend blah on/off`.
+町長は`/t set perm resident blah on/off` の代わりに`/t set perm friend blah on/off` を使う必要があります。
 
-The other groups are:
+他のグループは次の通りです:
 
 -   **A**lly
-    -   On personally-owned plots allies consist of players in your nation and players in your nation's allies.
-    -   On town-owed plots it is players in your nation's allies.
+    -   個人所有の区画では、同盟国は自分の国のプレイヤーと自分の国の同盟国のプレイヤーで構成されます。
+    -   町が借りている区画では、あなたの国の同盟国のプレイヤーです。
 -   **O**utsiders
-    -   Players who are not part of your town or nation or nation's allies.
+    -   自分の町や国、国の同盟国に属さないプレイヤーのことです。
 
-[All commands are found on the Wiki's Commands page.](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands)
+[すべてのコマンドは、Wikiのコマンドページにあります。](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands)
 
 ### []()Setting perms in-game with commands
 <p><a href="https://www.youtube.com/watch?v=wvshFTv3l6A"><img alt="Click here for Major Graft's Plot Permission Video" src="https://img.youtube.com/vi/wvshFTv3l6A/0.jpg" align=right height="200"></a>
-Setting perms for your town's public land or your personal plots is easy! There are two distinct levels of protection provided by towns. First are the town blocks, protected because they are part of a town and not owned by anyone. When you enter one of these plots from the wilderness or an owned plot the notification will show "~ Unowned". Mayors are able to set the permission for unowned plots using the the `/town set perm` command. A full list of commands is on the [commands](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands) page, here are some examples:
+町の公共の土地や個人所有の土地に権限を設定するのは簡単です。町には2つの異なる保護レベルがあります。まず、町の一部であり、誰にも所有されていないために保護されている町のブロックがあります。荒野や所有している区画からこれらの区画に入ると、通知に"~ 未所有"と表示されます。町長は`/town set perm` コマンドを使って、所有されていない区画の権限を設定することができます。コマンドの完全なリストは[コマンド](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands) ページにありますが、ここではいくつかの例を紹介します:
 
--   `/town set perm {on/off}` - This turns on or off all permissions for all perm-types and all perm-groups.
--   `/town set perm ally {on/off}` - This turns on or off all perm-types and for the town's allies (Nations to which their nation is allied with.)
--   `/town set perm resident build {on/off}` - This turns on or off all permissions for building done by residents of the town.
+-   `/town set perm {on/off}` - すべての権限の種類とすべての権限グループの権限をオン、オフにします。
+-   `/town set perm ally {on/off}` - これは、すべての権限の種類とその町の同盟国(その国が同盟を結んでいる国)に対する権限をオン、オフにします。
+-   `/town set perm resident build {on/off}` - これは、その町の住民が行う設置に関するすべての権限をオン、オフにします。
 
-Second are the town blocks owned personally by a resident of a town. A resident is able to set the permission for unowned plots using the the `/resident set perm` command. A full list of commands is on the [commands](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands) page, here are some examples:
+2つ目は、ある町の住民が個人的に所有するタウンブロックです。住民は`/resident set perm` を使って所有していない区画の権限を設定することができます。コマンドの完全なリストは[コマンド](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands) ページにありますが、ここではいくつかの例を示します:
 
--   `/resident set perm {on/off}` - This turns on or off all permissions for all perm-types and all perm-groups.
--   `/resident set perm friend {on/off}` - This turns on or off all permissions for the resident's friend list.
--   `/resident set perm ally {on/off}` - This turns on or off all permissions for all perm-types to the resident's ally list. This consists of the nation's fellow towns and their nation's allied nations.
--   `/resident set perm outsider switch {on/off}` - This turns on or off permissions for switch use by outsiders.
+-   `/resident set perm {on/off}` - これはすべての権限の種類およびすべての権限のグループのすべての権限をオン、オフにします。
+-   `/resident set perm friend {on/off}` - これは、住民のフレンドリストに対するすべての権限をオン、オフにします。
+-   `/resident set perm ally {on/off}` - これは住民の同盟国リストに対するすべての権限の種類の権限をオン、オフにします。これはその国の仲間の町とその国の同盟国で構成されています。
+-   `/resident set perm outsider switch {on/off}` - これは部外者によるスイッチ使用の権限をオン、オフにします。
 
-Lastly, don't forget those are just the defaults for plots, any owned plot can be set with it's own individual perms:
+最後にこれらはあくまでも区画のデフォルトであり、所有する区画はそれぞれの権限を設定することができます:
 
--   `/plot set perm {on/of}` - This turns on or off all permissions for all perm-types and all perm-groups on the plot which is being stood in.
--   `/plot set perm friend {on/off}` - This turns on or off all permissions for the resident's friend list on the plot which is being stood in.
--   `/plot set perm ally {on/off}` - This turns on or off all permissions for all perm-types to the resident's ally list. This consists of the nation's fellow towns and their nation's allied nations. This affects the plot which is being stood in.
--   `/plot set perm outsider switch {on/off}` - This turns on or off permissions for switch use by outsiders on the plot which is being stood in.
+-   `/plot set perm {on/of}` - 立っている区画すべての権限の種類とすべての権限グループのすべての権限をオン、オフにします。
+-   `/plot set perm friend {on/off}` - 立っている区画の住民の友達リストの権限をすべてオン、オフにします。
+-   `/plot set perm ally {on/off}` - これは、住民の同盟リストに対するすべての権限の種類の権限をオン、オフにします
+-   `/plot set perm outsider switch {on/off}` - 立ち入っている区画で部外者によるスイッチ使用の権限をオン、オフにします。
 
-Mayors can changed the protection of their town with the following commands:
+町長は以下のコマンドで自分の町の保護状況を変更することができます:
 
 -   `/town toggle explosion`
 -   `/town toggle fire`
 -   `/town toggle pvp`
 -   `/town toggle mobs`
 
-Mayors and Residents can change each of their plots individually using these commands:
+町長や住民は、これらのコマンドを使って、それぞれの区画を個別に変更することができます:
 
 -   `/plot toggle explosion`
 -   `/plot toggle fire`
 -   `/plot toggle pvp`
 -   `/plot toggle mobs`
 
-Explosion and fire toggles are overridden by a mayor's town toggles. The preceding commands by themselves will change the perm line seen from `/town` or `/res`. They will also change any plots that were using the previously-set default perm line (town-owned or player-owned plots.) They will not change plots which were not set to the default perm line see in `/town` or `/res`. In order to change all plots a mayor or resident must use the following command, which will propagate the current perm line seen in `/town` or `/res` to ALL plots owned by the town or resident.
+爆発と炎のトグルは、町長の町のトグルによって上書きされます。これらのコマンドは、`/town` や`/res` の権限を変更します。また、以前に設定されていたデフォルトの権限を使用していた区画(町の所有者やプレイヤーの所有する区画)も変更されます。`/town` や`/res` にあるデフォルトの権限に設定されていない区画は変更されません。すべての区画を変更するためには、町長と住民は以下のコマンドを使用する必要があります。このコマンドは、`/town` や`/res` で見られる現在の権限を、その町や住民が所有するすべての区画に伝搬させます。
 
--   `/res set perm reset` - Propagates the perm line in `/res` to ALL plots owned by that resident.
--   `/town set perm reset` - Propagates the perm line in `/town` to ALL town-owned plots owned by that town.
--   These commands also affect the `/town toggle` and `/plot toggle` settings.
+-   `/res set perm reset` - `/res`で表示される権限をその住民が所有するすべての区画に権限を伝播します。
+-   `/town set perm reset` - `/town`内の権限をその町が所有するすべての区画に伝播させます。
+-   これらのコマンドは`/town toggle` や`/plot toggle` の設定にも影響します。
 
-[]()Protection Additions Found in Towny Advanced
+[]()Towny Advancedで発見された保護の追加
 ------------------------------------------------
 
-New in Towny Advanced (0.72+) are three new protection types, anti-explosion and anti-firespread and piston-protection. On the town level, a mayor can set these flags using:
+Towny Advanced (0.72+)では新たに3つの保護の種類、爆発防止と延焼防止、ピストン保護が追加されました。町レベルでは町長はこれらのフラグを以下の方法で設定できます:
 
 -   `/town toggle explosion`
 -   `/town toggle fire`
 
-Explosion protection stops all explosions. This stops TNT, TNT cannons and creeper explosions. Firespread protection stops all fires from spreading, including lava, lightning and lighters. Piston-protection allows pistons to operate between similarly owned townblocks or wild areas.
+爆発防止はすべての爆発を止めます。これはTNT、TNTキャノン、クリーパーの爆発を止めます。延焼防止機能では溶岩、雷、火打石など、すべてのカジノ延焼を防止します。ピストン保護では、同じような所有権を持つタウンブロックや荒野区画間でピストンを動作することができます。
 
-As of 0.95.0.0 Animal Luring (drawing animals' attention using their preferred food,) is controlled in the following fashion: In town-owned plots and in the wilderness, luring is not stopped. In personally-owned resident plots, the player must be able to break dirt in the plot to lure an animal.
+0.95.0.0の時点では、動物の誘惑(動物の鉱物を使って動物の注意を引くこと)は以下の方法で制御されています。町の区画や荒野では誘惑は止められません。個人所有の住民区画では動物をおびき寄せるために。区画内の土を壊すことができなければなりません。
 
-As of 0.95.1.0 Villagers are protected from evil-doers.
+0.95.1.0の時点では村人は悪を行う者から保護されています。
 
-As of 0.96.2.0 Lighting Nether Portals will now require a player to place Portal Blocks. This means that servers who want players to be able to make nether portals to a world where they do not grant towny.wild permissions will be able to build a portal. The node required to build a portal that would connect into the wilderness would be `towny.wild.build.NETHER_PORTAL`. This means servers that do not grant wild permissions do not have to give `towny.wild.build.OBSIDIAN`, which would mean players could place obsidian anywhere in the wild.
+0.96.2.0のライティングネザーポータルではプレイヤーがポータル・ブロックを設置する必要があるようになりました。これはtowny.wildの権限が与えられていないワールドにプレイヤーがネザーポータルを作れるようにしたいサーバーがポータルを作れるようになることを意味しています。荒野に接続するポータルを作れるようになることを意味しています。荒野に接続するポータルを構築するために必要なノードは`towny.wild.build.NETHER_PORTAL` となります。これは荒野の権限を与えていないサーバーは`towny.wild.build.OBSIDIAN` を与える必要がないということであり、プレイヤーは野生のどこにでも鉱石を置くことができることになります。
 
 ------------------------------------------------------------------------
 
-[]()How Towny Controls PVP Combat
+[]()TownyのPvP戦闘のコントロール方法
 =================================
 
-Towny affects PVP combat, deciding who can be damaged where and by whom.
+TownyはPvPの先頭に影響し、誰がどこで誰にダメージを与えるかを決定します。
 
-Plots, Towns and Worlds all have PVP settings, here is how they work.
+区画、町、ワールドにはそれぞれのPvPの設定があり、以下のような仕組みになっています。
 
-### []()World PVP Settings
+### []()ワールドのPvP設定
 
-World settings for PVP are controlled using in-game commands
+PvPのワールド設定は、ゲーム内のコマンドで操作します。
 
 <blockquote>
 
 -   `/townyworld toggle pvp`
-    -   This command disables and enables PVP world-wide. If you type `/tw` you will see will see a red {PVP} next to the name of the world at the top of the output. If PVP is off in the world, no pvp combat can occur, even in Arena plots.
+    -   このコマンドは、ワールド全体のPvPを無効にしたり、有効にしたりできます。`/tw` と入力すると、出力の一番上にあるワールド名の横に赤い{PVP}と表示されます。ワールドでPvPがオフになっているとアリーナ区画でもPvPの戦闘は起こりません。
 -   `/townyworld toggle forcepvp`
-    -   This command forces pvp on world-wide, disregarding any plot or town pvp settings. Friendly-fire is still obeyed.
-    -   As of Towny 0.93.0.0 there is a new [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) option at `global_town_settings.homeblocks_prevent_forcepvp` which can be enabled to stop forcepvp from affecting town homeblocks.
-    -   There is a way to override forcing pvp on in towns. Using `/ta town {townname} toggle forcepvp` you can override the forcepvp setting. This is useful for forcing pvp on worldwide but leaving it off in a spawn-town.
+    -   このコマンドは、区画や町のPvP設定を無視して、ワールド全体にPvPを強制します。フレンドリーファイアには従います。
+    -   Towny 0.93.0.0 では`global_town_settings.homeblocks_prevent_forcepvp` にある新しい[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) オプションを有効にすることで、町のホームブロックに影響を与えるforcepvpを止めることができます。
+    -   町で強制的にPvPをオンにすることを無効にする方法があります。`/ta town {townname} toggle forcepvp` を使うと、強制PvPの設定を上書きすることができます。これはワールド全体ではPvPを強制的にオンにしてスポーンタウンではオフにしておくのに便利です。
 -   `/townyworld toggle friendlyfire`
-    -   This command toggles friendly fire on and off per-world. By default Towny disables friendly-fire between townmembers, nationmembers and residents whose nation considers the attacker's nations an ally.
+    -   このコマンドは、ワールドごとにフレンドリーファイアのオン・オフに切り替えます。デフォルトでは、Townyは町のメンバー、国のメンバー、攻撃者の国を同盟国とする住民間のフレンドリーファイアを無効にしています。
 </blockquote>
 
-### []()Town PVP Settings
+### []()町のPvP設定
 
-Towns pvp settings are controlled using this in-game command
+町のPvP設定は、ゲーム内のコマンドで操作します。
 
->- `/town toggle pvp` - This toggles pvp on and off town-wide.
+>- `/town toggle pvp` - これは、町全体のPvPをオンとオフを切り替えます。
     
-Additionally, admins have `/ta town {townname} toggle forcepvp` which will set a town's secret AdminEnabledPVP setting to true or false.
+さらに管理者は`/ta town {townname} toggle forcepvp` を持っており、これは町の秘密のAdminEnabledPVP設定をtrueまたはfalseに設定します。
 
-### []()Plot PVP Settings
+### []()区画のPvP設定
 
-Plots can have their pvp status controlled individually with this in-game command
+区画のPvPステータスは、ゲーム内のコマンドで個別にコントロールすることができます。
 
->- `/plot toggle pvp` - This toggles a single plot's pvp status.
+>- `/plot toggle pvp` - これは1つの区画のPvPステータスを切り替えます。
 
 ------------------------------------------------------------------------
 
-[]()Money
+[]()お金
 =========
 
-If you do not want Towny to have anything to do with money you can set `using_economy: false` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) and no taxes/upkeep will occur, and no claiming or town/nation creation will cost money.
+もしTownyにお金の関係を待たせたくない場合は、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`using_economy: false` を設定すれば、税金や維持費は発生せず、保護や町・国の作成にもお金はかかりません。
 
-[]()Taxes and Upkeep
+[]()税金と維持費
 --------------------
 
-Taxes and Upkeep are two separate functions with to different results. `using_economy: true` must be set in [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) in order for Taxes and Upkeep to be applied. Taxes and Upkeep are charged at the same time, each 'Towny Day' or each time an admin uses the `/townyadmin newday` command. The time of a 'Towny Day' can be set in [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `day_interval: 1d` and by default is 24 real-life hours. Any one can check how long until the next day starts by using `/towny time`.
+税金と維持費は2つの独立した機能で、それぞれ異なる結果を真たらします。税金、維持費を適用するには、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`using_economy: true` を設定する必要があります。税金と維持費は、'Towny Day'ごとに、あるいは管理者が`/townyadmin newday` コマンドを使用するたびに同時に課金されます。'Towny Day'の時間は[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で設定できます。`day_interval: 1d` で設定でき、デフォルトでは、現実の24時間です。次の日が始まるまでの時間は、誰でも`/towny time` で確認することができます。
 
-The [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) has an entry to turn taxation and upkeep on or off at `daily_taxes: true`.
+[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) には`daily_taxes: true` で税金と維持費のオンオフを切り替える項目があります。
 
 ### []()Taxes
 
-Taxes are collected on the town level from residents and on the nation level from towns. Any player can check the taxes which apply to them with the in-game command `/res tax`. Town mayors can use two commands to set their tax-rates.
+税金は町レベルでは住民から、国レベルでは町から徴収されます。どのプレイヤーも、ゲーム内コマンド`/res tax` で自分に適用される税金を確認することができます。町の町長は2つのコマンドをつかって税率を設定できます。
 
 <blockquote>
 
 -   `/town set taxes {$}`
-    -   This can be either a flat rate (ex: 10) or a percentage.
-        -   Toggling taxes from flatrate to percentage is done using `/town toggle taxpercent`.
-        -   Flatrate:
-            -   This charges each resident of a town the same amount. Setting it to 10 would charge each resident each 'Towny Day'.
-            -   If a resident can't pay his town tax when using flatrate taxation then he is kicked from the town.
-            -   This has a maximum amount which can be set in the config at `economy.daily_taxes.max_town_tax_amount`.
-        -   Percentage:
-            -   This charges a player a percentage of their money. If a player has no money left, he pays no taxes and is not kicked from the town.
-            -   A maximum amount taken by the taxpercent can be configured per-town using `/town set  taxpercentcap {$}`.
-            -   This has a maximum amount which can be set in the config at `economy.daily_taxes.max_town_tax_percent`.
+    -   これは一律の税率{例:10}かパーセンテージのどちらかを設定できます。
+        -   税金をフラットレートからパーセンテージに変更するには`/town toggle taxpercent` を使用します。
+        -   定額制:
+            -   一律:町の住民1人1人に同じ金額を課します。10に設定すると'Towny Day'ごとに住民からお金を徴収します。
+            -   定額制の場合、住民が町の税金を払えないと町から追い出されます。
+            -   これには最大値があり設定ファイルの`economy.daily_taxes.max_town_tax_amount` で設定できます。
+        -   パーセンテージ:
+            -   プレイヤーのお金の何パーセントかを徴収します。プレイヤーにお金が残っていない場合、税金を払わず、町から追い出されることもありません。
+            -   税率で取られる最大金額は、`/town set  taxpercentcap {$}`で町ごとに設定できます。
+            -   これには最大値があり、Configの`economy.daily_taxes.max_town_tax_percent` で設定できます。
 -   `/town set plottax {$}`
-    -   This charges each resident of a town for each plot they own. Setting it to 10 would charge Miner Steve 40 dollars if he owned 4 plots.
-    -   If a resident can't pay his plot tax he loses his plot.
-    -   This has a maximum amount which can be set in the config at `economy.daily_taxes.max_plot_tax_amount`.
+    -   これは、ある町の住民が所有する各区画に対してお金を徴収します。10に設定すると、Miner Steveが4つの区画を所有していた場合、40ドルが請求されます。
+    -   住民が区画税を払えないとその区画を失うことになります。
+    -   これには最大値があり、Configの`economy.daily_taxes.max_plot_tax_amount` で設定できます。
 </blockquote>
 
-Nation leaders can use one command to set a tax on their towns.
+国のリーダーは、1つのコマンドで自分の町に税金を設定することができます。
 
 <blockquote>
 
 -   `/nation set taxes {$}`
-    -   This charges each town that is a member of the nation. Setting it to 100 would charge each town's townbank 100 each 'Towny Day'.
-    -   If a town can't pay it's tax then it is kicked from the nation.
-    -   This has a maximum amount which can be set in the config at `economy.daily_taxes.max_nation_tax_amount`.
+    -   これは国のメンバーである各町からお金を徴収します。100に設定すると'Towny Day'ごとに各町の町の銀から100ドルを徴収します。
+    -   もし町が税金を払えない場合、その町は国から追い出されます。
+    -   これには最大値があり、Configの`economy.daily_taxes.max_nation_tax_amount` で設定できます。
 </blockquote>
 
-Admins can set options in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) for controlling maximum/minimum tax amounts on towns. The above `max_town|nation|plot_tax_amount` options default to 1000 and `max_town_tax_percent` which defaults to 25%. Which one is used depends on how the town is taxing, a flat rate or by percentage. `town.default_taxes.minimumtax` sets the minimum tax required when mayors use the '/t set taxes' command. There are also settings for default taxes in new towns, which can set default plottax, embassy taxes, shop taxes.
+管理者は[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の中で町に対する最大/最小の税額をコントロールするためのオプションを設定することができます。上記の`max_town|nation|plot_tax_amount` オプションのデフォルトは1000で、`max_town_tax_percent` はデフォルトで25%になります。どちらが使われるかは、その町がどのように課税しているか、一律なのか、パーセンテージなのかによって決まります。`town.default_taxes.minimumtax` は、町長が'/t set taxes' コマンドを使用したときに必要な最低限の税金を設定します。また、新しい街にはデフォルトの税金の設定があり、デフォルトの区画税、大使館税、ショップ税の設定をすることができます。
 
-#### []()How to pay landowners
+#### []()土地所有者への支払い方法
 
-A new option added to post-0.78.0.0 versions of Towny allows you to pay players money each day, based on the number of plots they own. To use this do the following:
+0.78.0.0以降のTownyに追加された新しいオプションでは、プレイヤーが所有する区画数に応じて、プレイヤーに毎日お金を支払うことができます。これを使うには次のようにします:
 
--   Set a negative town upkeep and enable `use_plot_payments: true` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml)
--   At a new day the negative upkeep will be used to calculate the towns upkeep, but instead of taking it from the town, it will be divided between the plot owners.
--   These funds are paid by the server, not the town.
+-   [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で、町の維持費をマイナスにして、`use_plot_payments: true` を有効にします。
+-   新しい日になるとマイナスの維持費が町の維持費の計算に使われますが町から取るのではなく、区画の所有者の間で分配されます。
+-   これらの資金は、町ではなくサーバーが支払います。
 
-### []()Upkeep
+### []()維持費
 
-Upkeep collection can be set on towns and on nations separately. Upkeep money is taken from townbanks and nationbanks and removed from the game. You can set the upkeep amounts to negative numbers to pay towns and nations instead of charging them. Upkeep is used by a server admin to remove inactive towns and nations from the server, it will also help reduce inflation in a server economy. Setting the upkeep to a negative number gives the town or nation-banks that amount each new day. Upkeep is set in [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) with two flags:
+維持費の徴収は町と国で別々に設定できます。維持費のお金は町の銀行と国の銀行から取り出され、ゲームから削除されます。維持費の金額をマイナスに設定することで町や国に徴収せずに支払うことができます。維持費はサーバー管理者が活動していない町や国をサーバーから取り除くために行われサーバー経済のインフレを抑える効果もあります。維持費をマイナスの数に設定すると、町や国の銀行に毎日その金額が支払われます。維持費は[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で2つのフラグを使って設定します:
 
 -   `price_nation_upkeep: 100.0`
-    -   The server's daily charge on each nation. If a nation fails to pay this upkeep, all of it's member towns are kicked and the Nation is removed.
+    -   サーバーが各国家に課している1日の維持費です。国が子の維持費を支払わない場合、その国に属するすべての町がキックされ、その国は削除されます。
 -   `price_town_upkeep: 10.0`
-    -   The server's daily charge on each town. If a town fails to pay this upkeep, all of it's residents are kicked and the town is removed.
+    -   サーバーが各町に課している1日の維持費です。町が子の維持費を支払わない場合、その町の住民は全員キックされ、その町は削除されます。
 
-Upkeep can be modified in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) to affect different-sized towns differently. There are two ways to calculate the upkeep using the upkeep modifier found in the town_level and nation_level lines. By default the town_level and nation_level lines use the resident-count to determine upkeep via the upkeep modifier. The other option is to base it off plot-count rather than resident count. If you would like to set it based on plot-count set `town_plotbased_upkeep:true` in your [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml). More information on the townLevel line and how to configure it is [here.](#configuring-town_level-and-nation_level)
+維持費は[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で修正することができ、異なるサイズの町に異なる影響を与えることができます。town_levelとnation_levelの行にあるupkeep modifierを使って維持費を計算するには2つの方法があります。デフォルトでは、town_levelとnation_levelは住民数を使ってupkeep modifierで維持費を決定します。また、住民数ではなく区画数を基準にすることもできます。区画数に基づいて設定したい場合は、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`town_plotbased_upkeep:true` を設定してください。town_levelとその設定方法についての詳細は[こちら](#configuring-town_level-and-nation_level) をご覧ください
 
-As of 0.95.0.0 you may now charge nations upkeep per-town at `economy.daily_taxes.nation_pertown_upkeep`. Uses total number of towns in the nation to determine upkeep instead of nation level (Number of Residents), calculated by (`number of towns in nation` X `price_nation_upkeep`). If `economy.daily_taxes.nation_pertown_upkeep_affected_by_nation_level_modifier` is true, the nation levels upkeep modifier will have an affect.
+0.95.0.0より、`economy.daily_taxes.nation_pertown_upkeep` で国の維持費を町ごとに徴収できるようになりました。維持費の決定には国レベルの住民数ではなく国にある町の総数を使用し(`国の町の数` X `price_nation_upkeep`)で計算されます。`economy.daily_taxes.nation_pertown_upkeep_affected_by_nation_level_modifier` がtrueの場合、国レベルのupkeep modifierが影響を与えます。
 
-As of 0.95.0.0 you may now penalize towns which have claimed more townblocks than they are allowed. By setting `price_town_overclaimed_upkeep_penalty_plotbased` to true and putting an amount at `economy.daily_taxes.price_town_overclaimed_upkeep_penalty` towns will be charged this amount per townblock they are overclaimed by, in addition to their normal upkeep.
+0.95.0.0より、許可されている以上のタウンブロックを主張している町にペナルティを課すことができるようになりました。`price_town_overclaimed_upkeep_penalty_plotbased` をtrueに設定し、`economy.daily_taxes.price_town_overclaimed_upkeep_penalty` に金額を設定することで、町は通常の維持費に加えて過剰保護されたタウンブロックごとにこの金額が請求されます。
 
-[]()Town and Nation Banks
+[]()町と国の銀行
 -------------------------
 
-Towns and Nations both have banks, to which any resident can deposit money but only town mayors and nation kings (and assistants) can withdraw from. Any money collected via taxes is deposited to the nation/town bank. When a town needs money, to claim a townblock or an outpost, it is taken from the townbank. Since mayors and kings can deposit money to their respective banks, some servers will find that mayors and kings shield their wealth from plugins that take a players money for dying from pvp combat. To prevent townbanks from being exploited an admin can use two options:
+町と国にはそれぞれ銀行があり、住民は誰でもお金を預けることができますが、お金を引き出すことができるのは町長と国王(とアシスタント)だけです。税金で徴収されたお金は、国や町の銀行に預けられます。町がタウンブロックや前哨地を保護するためにお金を必要とするときは町の銀行から引き出されます。町長や国王はそれぞれの銀行にお金を預けることができるので、一部のサーバーでは町長や国王がPvP戦闘で死亡したプレイヤーのお金を奪うプラグインから資産を守ることができます。舞の銀行が悪用されるのを防ぐために、管理者は以下の2つの方法をを取ることができます:
 
--   Admins can set a cap on a town/nation banks at `town_bank_cap` and `nation_bank_cap` in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml).
--   Admins can use '/ta toggle withdraw' to prevent mayors and kings from removing money from their bank.
+-   管理者は[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`town_bank_cap` と`nation_bank_cap` で町や国の銀行の上限を指定することができます。
+-   管理者は'/ta toggle withdraw' で町長や国王が銀行からお金を引き出さないようにすることができます。
 
-As of Towny 0.82.0.0 and on-wards the cap on banks is a hard cap and does not allow any money to be added to the town/nation banks if it would put the bank over the limit. This does not remove money from town/nation banks which are already over the limit.
+Towny 0.82.0.0以降では、銀行の上限はハードキャップとなっており、銀行が上限を超えてしまう場合は、町や国の銀行にお金を追加することができません。また、すでに上限を超えている町や国の銀行からお金を取り除くことはできません。
 
-As of Towny 0.96.6.0 there are bank history commands which open book GUIs showing transactions made to and from the town and nation banks:
+Towny 0.96.6.0では、銀行履歴コマンドが用意されており、町の銀行や国の銀行との間で行われた取引がGUIで表示されます。:
 ```
   - /town bankhistory {pages}
   - /nation bankhistory {pages}
@@ -870,70 +870,70 @@ As of Towny 0.96.6.0 there are bank history commands which open book GUIs showin
 ```
 
 
-[]()Town Bankruptcy
+[]()町の破産
 -------------------
 
-As of Towny 0.96.3.0, Towny has an optional bankruptcy feature which can be enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) by setting `economy.bankruptcy.enabled: true`. When enabled a town can have their bank go into a negative balance via paying upkeep and/or paying their nation's tax. 
+Towny 0.96.3.0より、Townyにはオプションで破産機能があり[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) で`economy.bankruptcy.enabled: true` と設定することで有効となります。この機能を有効にすると、町は維持費や国税を支払うことで、銀行の残高をマイナスにすることができます。
 
-Towns that are bankrupt can use `/t deposit {amount}` to deposit money into the bank to pay back and remove the bankrupt status.
+破産した町は、`/t deposit {amount}` で銀行にお金を預けて返済し、破産状態を解除することができます。
 
-While bankrupt:
- - Towns cannot invite members.
- - Towns cannot set their town to open status.
- - Towns cannot claim more land.
- - Towns cannot have anything built in their land.
+破産中の制限:
+ - 町はメンバーを招待することができません。
+ - 町は自分の町をオープン状態(町が公開されており招待なしで誰でも住民なれる)にすることができません。
+ - 町はそれ以上の土地を保護することはできません。
+ - 町は自分の土地に何も建てることができません。
 
-### Debt Caps
-How far a town can go into debt is up to the admin's discretion, but by default Towny will use the following formula to determine how much a town's debt-cap will be:
+### 債務上限
+町がどこまで借金できるかは管理者の裁量に委ねられていますが、デフォルトのTownyでは以下の計算式を用いて町の借金上限額を決定します。:
 
 
-`(Town Cost) + ((TownBlocks - 1)* Townblock Claim Cost) + (Outposts * (Outpost Cost - Townblock Claim Cost))`
+`(町の費用) + ((タウンブロック - 1)* タウンブロック保護費用) + (前哨地 * (前哨地費用 - タウンブロック保護費用))`
 
-This roughly amounts to what the Town has had to spend to get to their current claims. The debt cap can be seen in the `/town` status screen.
+ｋろえは現在の請求額にいたるまでに町が支出しなければならなかった金額とほぼ同じです。債務上限額は`/town` ステータス画面で確認できます。
 
-This can be overriden in multiple ways:
-1. `economy.bankruptcy.debt_cap.maximum` : When set to greater than 0.0, this will be used to determine every town''s maximum debt, overriding the above calculation if the calculation would be larger than the set maximum.
+これは、複数の方法で上書きすることができます:
+1. `economy.bankruptcy.debt_cap.maximum` : 0.0以上に設定するとすべての町の最大負債額を決定するのに決定され、決定された最大負債額よりも大きくなる場合は、上記の計算を上書きします。
 
-2. `economy.bankruptcy.debt_cap.override` : When set to greater than 0.0, this setting will override all other debt calculations and maximums, making all towns have the same debt cap.
+2. `economy.bankruptcy.debt_cap.override` : 0.0以上に設定するとこの設定は他のすべての負債の計算と上限を上書きし、すべての町の負債の上限を同じにします。
 
-3. `economy.bankruptcy.debt_cap.debt_cap_uses_town_levels: true` : When true the debt_cap.override price will be multiplied by the debtCapModifier in the [town_level section](#configuring-town_level-and-nation_level) of the config. (Ex: debtCapModifier of 3.0 and debt_cap.override of 1000.0 would set a debtcap of 3.0 x 1000 = 3000.)
+3. `economy.bankruptcy.debt_cap.debt_cap_uses_town_levels: true` : trueの場合、debt_cap.overrideの価格にConfigの[town_level section](#configuring-town_level-and-nation_level) にあるdebtCapModifierが乗算されます。(例: debtCapModifierが3.0 and debt_cap.overrideが1000.0の場合、debtcapは3.0 x 1000 = 3000 となります。)
 
-### Other bankruptcy rules
-When `economy.bankruptcy.upkeep.delete_towns_that_reach_debt_cap` is set to true a Town that hits their debt cap will be deleted. If it is false they will not be deleted, but not go further into debt.
+### その他の破産ルール
+`economy.bankruptcy.upkeep.delete_towns_that_reach_debt_cap` がtrueに設定されていると、負債が上限に達した町は削除されます。falseに設定されている場合は削除されませんが、借金が増えることはありません。
 
-When `economy.bankruptcy.nation_tax.do_bankrupt_towns_pay_nation_tax` is set to true a Town will pay their nation tax out of their debt up to the point they hit their debt cap. If false towns that are bankrupt will not pay any nation tax and will leave their nation. True is recommended when using a Siege War style war/conquering system, otherwise conquered towns will be able to leave the nation simply by not paying the nation tax. False is recommended otherwise so that nations are not using abandoned towns to gather taxes.
+`economy.bankruptcy.nation_tax.do_bankrupt_towns_pay_nation_tax` がtrueに設定されている場合、町は負債の上限に達するまで、負債から国税を支払います。falseの場合、破産した町は国税を支払わず、その国を離れます。攻城戦スタイルの戦争/征服システムを使用する場合は、trueを推奨します。そうしないと、征服された町は国税を支払わないだけで国を離れることができてしまいます。それ以外の場合はfalseが推奨され、国が放棄した町を使用して税金を徴収しないようにします。
 
-When `economy.bankruptcy.nation_tax.kick_towns_that_reach_debt_cap` is true a Town that has hit their debt cap will be kicked from the nation for not being able to pay their tax.
+`economy.bankruptcy.nation_tax.kick_towns_that_reach_debt_cap` がtrueの場合、負債の上限に達した町は、税金を払えないため国から追い出されます。
 
 ------------------------------------------------------------------------
 
-[]()Town Ruins
+[]()町の廃墟
 =========
 
-Added in Towny 0.96.6.0, the Town Ruins feature enables deleted Towns to enter into a pseudo-deleted state. It is enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) in the Town Ruining section. Simply put: when a town would be deleted, be it from not paying the upkeep, or someone using the delete command, the town becomes Ruined. After the configured amount of time set at `town_ruining.town_ruins.max_duration_hours` the town will become fully deleted.
+Towny 0.96.6.0で追加されたTown Ruinsは削除された町を疑似的に削除状態にする機能です。これは[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) のTown Ruining 項目で有効になります。簡単に言うと: 維持費を払わなかったり誰かが削除コマンドを使ったりして、町が削除されるとその町は廃墟になります。`town_ruining.town_ruins.max_duration_hours` で設定された時間が経過するとその町は完全に削除されます。
 
-While ruined a town is subject to the following:
-  - The townblocks cannot be claimed by other towns (they are still claimed by the town,)
-  - The town will be placed under the control of an NPC mayor,
-  - The town can be griefed,
-  - The town's residents will not be able to execute most /town commands and no /plot commands,
-    - /town, /town reclaim|list|leave are allowed.
+町が廃墟になっている間は、以下の影響を受けます:
+  - タウンブロックは他の町が保護することができません(町が保護していることに変わりはない)
+  - その町はNPCの町長の管理下に置かれます。
+  - その町は荒らすことができます。
+  - 町の住民は、ほとんどの/town コマンドを実行できず/plot コマンドも実行できません。
+    - /town, /town reclaim|list|leave は許可されています。
 
-Town ruining is a useful method of preventing conquered towns from escaping their Nation by deleting their town and immediately and reclaiming their land under a new town. Town ruining was originally developed by Goosius for [SiegeWar](https://github.com/TownyAdvanced/SiegeWar).
+町の廃墟化とは征服された町が国から逃れるのを防ぐのに便利な方法であり、その町を削除してすぐに新しい町の下に土地を取り戻すことで解決します。町の廃墟化はもともとGoosius氏が[SiegeWar](https://github.com/TownyAdvanced/SiegeWar) のために開発したものです。
 
-### Town Reclaiming
-Town reclaiming is enabled in the [config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) at `town_ruining.town_ruins.reclaim_enabled`. When enabled any town member will be able to use the `/town reclaim` command in order to become the town's new mayor. This command will cost money, which is configured at `economy.new_expand.price_reclaim_ruined_town` and can be seen in the `/towny prices` screen.
+### 町の回収
+町の回収は、[config.yml](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml) の`town_ruining.town_ruins.reclaim_enabled` で有効になります。有効にすると、町のメンバーは誰でも`/town reclaim` コマンドを使って、その町の新しい町長になることができます。このコマンドにはお金がかかります。これは`economy.new_expand.price_reclaim_ruined_town` で設定され、`/towny prices` 画面で見ることができます。
 
-Town reclamation can be limited to only be allowed after an amount of time has passed, configured at `town_ruining.town_ruins.min_duration_hours` which by default is set to 4 hours.
+町の回収は、一定時間経過した後飲みに許可されるように制限することができます。これは`town_ruining.town_ruins.min_duration_hours` で設定され、デフォルトでは4時間に設定されています。
   
 
 
 ------------------------------------------------------------------------
 
-[]()Chat
+[]()チャット
 ========
 
-[]()PlaceHolderAPI Support
+[]()PlaceHolderAPIのサポート
 --------------------------
 
 PlaceholderAPI placeholders that Towny provides are link on [this wiki page](https://github.com/TownyAdvanced/Towny/wiki/Placeholders).
