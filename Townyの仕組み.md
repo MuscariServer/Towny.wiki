@@ -66,7 +66,7 @@
 
 町に参加した住民は、その町の町長が売りに出した区画を購入することができます。住民が1つ以上の区画を所有すると、住民情報に所有している区画の情報が表示され、その住民が所有しているすべての区画に与えられている[区画の権限](https://github.com/TownyAdvanced/Towny/wiki/How-Towny-Works#towny-plot-perms) がデフォルトの権限の行として表示されます(カスタム区画の行が設定されていない区画)
 
-住民は、[Towny権限](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml で権限ノードを設定できます。
+住民は、[TownyPerms](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml).yml で権限ノードを設定できます。
 
 []()町
 ---------
